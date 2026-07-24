@@ -1,6 +1,6 @@
-# [Project name]
+# PulseWell
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+PulseWell is an original, offline-first mobile companion for recording blood-pressure readings, understanding personal trends, and building a calmer measurement routine.
 
 ## Run & Operate
 
@@ -22,19 +22,32 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/pulsewell/app/` — Expo Router screens and tab navigation
+- `artifacts/pulsewell/context/PulseWellContext.tsx` — local-first reading/profile persistence
+- `artifacts/pulsewell/lib/health.ts` — BP validation, classification, and health calculations
+- `artifacts/pulsewell/constants/colors.ts` — PulseWell navy/teal healthcare theme
+- `artifacts/pulsewell/assets/images/icon.png` — original PulseWell app icon
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The first mobile release is local-first so logging and history remain available without connectivity.
+- Blood-pressure categories are computed and stored with each entry using the AHA-style thresholds in the BRD.
+- The app uses an original PulseWell identity and the required navy/teal healthcare palette; it does not reuse reference-app branding or assets.
+- Crisis-range readings trigger an immediate safety alert rather than being treated as a routine status badge.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Home dashboard with latest reading, personal target, logging status, and quick actions
+- Fast BP entry with systolic/diastolic/pulse validation and optional context
+- Offline history with category filtering
+- Data-grounded trend summaries and category distribution insights
+- Local profile/target settings and privacy-first device storage
+- Native modal safety flow for readings at or above 180/120
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Use an original healthcare product identity rather than copying any reference application.
+- Keep the palette anchored in navy `#1E3A5F`, teal `#14B8A6`, white, and `#F5F7FA`.
 
 ## Gotchas
 

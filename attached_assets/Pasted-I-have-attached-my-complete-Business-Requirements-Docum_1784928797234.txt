@@ -1,0 +1,77 @@
+I have attached my complete Business Requirements Document (BRD). Your task is to carefully analyze the entire document and build the mobile application exactly according to its specifications.
+
+The BRD is the single source of truth. Every screen, workflow, feature, module, API, database model, business rule, validation, notification, report, AI capability, marketplace feature, security requirement, and technical requirement described in the document must be implemented completely. Do not skip, simplify, or replace any requirement.
+
+Copyright & Originality (Very Important)
+
+The attached BRD was created by reverse-engineering the functionality of a reference application for analysis purposes. Do NOT copy, clone, decompile, reproduce, or imitate the original application's proprietary assets or intellectual property.
+
+Build a completely original application while implementing the functionality described in the BRD.
+
+Specifically:
+
+Do NOT copy the original app's UI design.
+Do NOT copy layouts screen-for-screen.
+Do NOT copy branding.
+Do NOT copy the logo.
+Do NOT copy icons.
+Do NOT copy illustrations.
+Do NOT copy images.
+Do NOT copy animations.
+Do NOT copy fonts.
+Do NOT copy text/content.
+Do NOT copy splash screens.
+Do NOT copy marketing copy.
+Do NOT copy source code.
+Do NOT use copyrighted assets from the reference application.
+
+Instead, create an entirely new and original healthcare application that implements the same business requirements using your own original design system.
+
+Branding
+
+Do not use the branding of the reference application.
+
+Create a unique brand identity using my application's name.
+
+Generate:
+
+Original logo
+Original splash screen
+Original app icon
+Original typography
+Original illustrations
+Original UI components
+Original design language
+Color Theme
+
+Use this professional healthcare color palette throughout the application:
+
+Primary (Navy Blue): #1E3A5F
+
+Secondary (Teal): #14B8A6
+
+Background: #FFFFFF
+
+Secondary Background: #F5F7FA
+
+These colors should define the application's branding and user interface.
+
+Development Standard
+
+Build a production-ready enterprise application—not an MVP or prototype.
+
+Every button should work.
+
+Every screen should be functional.
+
+Every API should be implemented.
+
+Every database model should be connected.
+
+Every workflow should function correctly.
+
+Implement everything described in the attached BRD without omissions.
+
+Final Goal
+
+Deliver a fully functional, production-ready mobile application that follows the attached BRD while being 100% original in branding, UI, design assets, and implementation, ensuring there are no copyright or intellectual property issues. The finished product should be legally safe to publish on the Google Play Store and Apple App Store while providing all of the functionality defined in the BRD.
