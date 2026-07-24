@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "PulseWell",
-    "slug": "pulsewell",
+    "name": "PulseWell Blood Pressure App",
+    "slug": "pulsewellbloodpressureapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "pulsewell",
+    "scheme": "pulsewellbloodpressureapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
@@ -14,9 +14,12 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pulsewellbloodpressureapp.app"
     },
-    "android": {},
+    "android": {
+      "package": "com.pulsewellbloodpressureapp.app"
+    },
     "web": {
       "favicon": "./assets/images/icon.png"
     },
