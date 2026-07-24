@@ -1,0 +1,1 @@
+- [PulseWell product direction](pulsewell-product.md) — preserve original navy/teal healthcare branding, local-first privacy, and safety-first health language.

@@ -7,7 +7,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <View style={[styles.wrap, compact && styles.compactWrap, { backgroundColor: colors.softTeal }]}>
       <Image
-        source={require('@/assets/images/icon.png')}
+        source={require('@/assets/images/brand/symbol-navy.png')}
         style={[styles.image, compact && styles.compactImage]}
         accessibilityLabel="PulseWell"
       />

@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { Feather } from '@expo/vector-icons';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { usePulseWell } from '@/context/PulseWellContext';
+import { localeOptions } from '@/lib/i18n';
 import { BrandMark } from '@/components/BrandMark';
 
 export default function ProfileScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { profile, updateProfile, entries, clearAllData } = usePulseWell();
+  const { profile, updateProfile, entries, preferences, updatePreferences, clearAllData } = usePulseWell();
   const [name, setName] = useState(profile.name === 'There' ? '' : profile.name);
   const [target, setTarget] = useState(String(profile.targetSystolic));
   const [saved, setSaved] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
 
   const save = async () => {
     const targetValue = Number(target);
@@ -56,7 +58,26 @@ export default function ProfileScreen() {
       <Text style={[styles.sectionTitle, { color: colors.navy }]}>About PulseWell</Text>
       <View style={[styles.infoRow, { borderColor: colors.border, backgroundColor: colors.card }]}><View style={[styles.infoIcon, { backgroundColor: colors.softTeal }]}><Feather name="shield" size={18} color={colors.teal} /></View><View style={{ flex: 1 }}><Text style={[styles.infoTitle, { color: colors.navy }]}>Private by default</Text><Text style={[styles.infoBody, { color: colors.softInk }]}>Your first readings stay on this device. Cloud backup and care sharing can be added when you choose.</Text></View></View>
       <View style={[styles.infoRow, { borderColor: colors.border, backgroundColor: colors.card }]}><View style={[styles.infoIcon, { backgroundColor: colors.paleBlue }]}><Feather name="info" size={18} color={colors.navy} /></View><View style={{ flex: 1 }}><Text style={[styles.infoTitle, { color: colors.navy }]}>Health information</Text><Text style={[styles.infoBody, { color: colors.softInk }]}>PulseWell is an educational wellness tool, not a diagnostic device or a replacement for medical care.</Text></View></View>
+      <Text style={[styles.sectionTitle, { color: colors.navy }]}>Preferences</Text>
+      <Pressable accessibilityRole="button" onPress={() => setLanguageOpen(true)} style={({ pressed }) => [styles.preferenceRow, { borderColor: colors.border, backgroundColor: colors.card, opacity: pressed ? 0.75 : 1 }]}>
+        <View style={[styles.infoIcon, { backgroundColor: colors.softTeal }]}><Feather name="globe" size={18} color={colors.teal} /></View>
+        <View style={{ flex: 1 }}><Text style={[styles.infoTitle, { color: colors.navy }]}>Language</Text><Text style={[styles.infoBody, { color: colors.softInk }]}>{localeOptions.find((option) => option.code === preferences.locale)?.nativeLabel ?? 'English'}</Text></View>
+        <Feather name="chevron-right" size={18} color={colors.softInk} />
+      </Pressable>
       <Pressable accessibilityRole="button" onPress={clear} style={({ pressed }) => [styles.clearButton, { opacity: pressed ? 0.7 : 1 }]}><Feather name="trash-2" size={16} color={colors.destructive} /><Text style={[styles.clearText, { color: colors.destructive }]}>Clear local data</Text></Pressable>
+      <Modal visible={languageOpen} animationType="slide" transparent onRequestClose={() => setLanguageOpen(false)}>
+        <View style={[styles.modalBackdrop, { backgroundColor: 'rgba(21,43,69,0.42)' }]}>
+          <View style={[styles.languageSheet, { backgroundColor: colors.background, paddingBottom: insets.bottom + 18 }]}>
+            <View style={styles.sheetHeader}><Text style={[styles.sheetTitle, { color: colors.navy }]}>Choose your language</Text><Pressable accessibilityRole="button" accessibilityLabel="Close language picker" onPress={() => setLanguageOpen(false)} style={styles.closeButton}><Feather name="x" size={21} color={colors.navy} /></Pressable></View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {localeOptions.map((option) => {
+                const selected = option.code === preferences.locale;
+                return <Pressable key={option.code} onPress={() => { void updatePreferences({ ...preferences, locale: option.code }); setLanguageOpen(false); }} style={({ pressed }) => [styles.localeRow, { borderColor: selected ? colors.teal : colors.border, backgroundColor: selected ? colors.softTeal : colors.card, opacity: pressed ? 0.75 : 1 }]}><View><Text style={[styles.localeNative, { color: colors.navy }]}>{option.nativeLabel}</Text><Text style={[styles.localeLabel, { color: colors.softInk }]}>{option.label}</Text></View>{selected ? <Feather name="check" size={18} color={colors.teal} /> : null}</Pressable>;
+              })}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </ScrollView>
   );
 }
@@ -82,9 +103,18 @@ const styles = StyleSheet.create({
   save: { height: 49, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 16 },
   saveText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
   infoRow: { borderWidth: 1, borderRadius: 20, padding: 16, flexDirection: 'row', gap: 12, marginBottom: 10 },
+  preferenceRow: { borderWidth: 1, borderRadius: 20, padding: 14, flexDirection: 'row', gap: 12, marginBottom: 25, alignItems: 'center' },
   infoIcon: { width: 37, height: 37, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   infoTitle: { fontSize: 15, fontWeight: '700' },
   infoBody: { fontSize: 13, lineHeight: 19, marginTop: 4 },
   clearButton: { alignSelf: 'center', flexDirection: 'row', gap: 7, alignItems: 'center', paddingVertical: 22 },
   clearText: { fontSize: 14, fontWeight: '700' },
+  modalBackdrop: { flex: 1, justifyContent: 'flex-end' },
+  languageSheet: { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 20, maxHeight: '78%' },
+  sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
+  sheetTitle: { fontSize: 21, fontWeight: '700' },
+  closeButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
+  localeRow: { minHeight: 62, borderRadius: 16, borderWidth: 1, paddingHorizontal: 15, paddingVertical: 10, marginBottom: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  localeNative: { fontSize: 15, fontWeight: '700' },
+  localeLabel: { fontSize: 12, marginTop: 3 },
 });

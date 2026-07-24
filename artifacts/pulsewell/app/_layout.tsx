@@ -13,7 +13,8 @@ import {
 } from '@expo-google-fonts/inter';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { PulseWellProvider } from '@/context/PulseWellContext';
+import { PulseWellProvider, usePulseWell } from '@/context/PulseWellContext';
+import { router, usePathname } from 'expo-router';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -21,11 +22,26 @@ SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
 
 function RootLayoutNav() {
+  const { preferences, isReady } = usePulseWell();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!isReady) return;
+    if (!preferences.onboardingComplete && pathname !== '/onboarding') {
+      router.replace('/onboarding');
+    } else if (preferences.onboardingComplete && pathname === '/onboarding') {
+      router.replace('/');
+    }
+  }, [isReady, pathname, preferences.onboardingComplete]);
+
   return (
     <Stack screenOptions={{ headerBackTitle: 'Back' }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="add-entry" options={{ presentation: 'modal', headerShown: false }} />
       <Stack.Screen name="notifications" options={{ presentation: 'card', headerShown: false }} />
+      <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+      <Stack.Screen name="coach" options={{ presentation: 'card', headerShown: false }} />
+      <Stack.Screen name="medications" options={{ presentation: 'card', headerShown: false }} />
     </Stack>
   );
 }

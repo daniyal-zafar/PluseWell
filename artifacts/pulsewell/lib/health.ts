@@ -25,6 +25,22 @@ export interface Profile {
   routine: string;
 }
 
+export interface Medication {
+  id: string;
+  name: string;
+  dose?: string;
+  schedule: string;
+  takenDates: string[];
+  createdAt: string;
+}
+
+export function todayKey(date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 export function classifyBloodPressure(
   systolic: number,
   diastolic: number,

@@ -27,6 +27,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: 'chart.xyaxis.line', selected: 'chart.xyaxis.line' }} />
         <Label>Insights</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="care">
+        <Icon sf={{ default: 'heart.text.square', selected: 'heart.text.square.fill' }} />
+        <Label>Care</Label>
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profile">
         <Icon sf={{ default: 'person', selected: 'person.fill' }} />
         <Label>Profile</Label>
@@ -99,6 +103,14 @@ function ClassicTabLayout() {
           title: 'Insights',
           tabBarIcon: ({ color }) =>
             isIOS ? <SymbolView name="chart.xyaxis.line" tintColor={color} size={24} /> : <Feather name="bar-chart-2" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="care"
+        options={{
+          title: 'Care',
+          tabBarIcon: ({ color }) =>
+            isIOS ? <SymbolView name="heart.text.square" tintColor={color} size={24} /> : <Feather name="heart" size={22} color={color} />,
         }}
       />
       <Tabs.Screen
