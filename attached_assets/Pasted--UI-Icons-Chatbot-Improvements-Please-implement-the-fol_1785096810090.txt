@@ -1,0 +1,64 @@
+### UI, Icons & Chatbot Improvements
+
+Please implement the following changes throughout the entire application to ensure a professional, consistent, and polished user experience.
+
+#### 1. Add Relevant Icons Across the App
+
+* Review every screen and add appropriate, high-quality icons wherever they enhance usability and visual appeal.
+* Ensure all icons are:
+
+  * Professionally designed
+  * Properly aligned and formatted
+  * Consistent in style, size, and color
+  * Responsive across all screen sizes
+  * In line with Material Design 3 guidelines
+* Every section, card, feature, and informational page should include relevant icons where appropriate to improve readability and user engagement.
+
+#### 2. Remove the Large "+" Behind the Chatbot
+
+* Remove the large **"+"** symbol currently displayed behind the chatbot icon.
+* The chatbot icon should appear clean and standalone without any unnecessary background elements or overlays.
+
+#### 3. Maintain Consistent Chatbot Branding
+
+* Use the same **Dr. Mary chatbot logo/avatar** consistently throughout the entire application.
+* Wherever the chatbot appears (Home Screen, Chat Screen, Welcome Messages, Empty States, Loading States, Suggestions, FAQ, AI Responses, or any chatbot-related section), always display the same chatbot avatar.
+* Replace any inconsistent or unrelated icons with the official chatbot logo to maintain a unified brand identity.
+* Ensure the chatbot avatar is responsive, high-resolution, and visually appealing on all devices.
+
+#### 4. Add a Dedicated Information Center
+
+The application currently lacks a comprehensive **Information** or **Knowledge Center** where users can access educational content.
+
+Please create a dedicated section that includes well-structured, professionally written, and medically accurate information covering topics such as:
+
+* Understanding Blood Pressure
+* Blood Pressure Categories
+* Normal vs. High vs. Low Blood Pressure
+* Causes and Risk Factors
+* Symptoms and Warning Signs
+* How to Measure Blood Pressure Correctly
+* Blood Pressure Tracking Tips
+* Healthy Lifestyle Recommendations
+* Diet Plans (including the DASH Diet and heart-healthy meal suggestions)
+* Exercise Recommendations
+* Stress Management Techniques
+* Frequently Asked Questions (FAQs)
+* Preventive Measures
+* Medical Precautions
+* When to Consult a Doctor
+* Emergency Warning Signs
+* Common Myths and Facts
+* Daily Health Tips
+* Additional educational articles related to heart health and blood pressure management.
+
+Each topic should include:
+
+* Clear and easy-to-understand explanations
+* Practical examples
+* Helpful tips
+* Medical precautions
+* Key takeaways
+* Well-organized layouts with icons, cards, and illustrations where appropriate.
+
+The goal is to transform the application into a complete educational health platform that not only tracks blood pressure but also provides users with valuable, easy-to-understand, and professionally presented medical information.

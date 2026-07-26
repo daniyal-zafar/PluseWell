@@ -1,87 +1,73 @@
+/**
+ * ChatbotFab — Dr. Mary floating action button, overlaid on all tab screens.
+ * Placed bottom-right, hides on the /coach screen itself.
+ */
 import React, { useEffect, useRef } from 'react';
-import { Animated, Image, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, usePathname } from 'expo-router';
 import { EdgeInsets } from 'react-native-safe-area-context';
+import { DrMaryAvatar } from './DrMaryAvatar';
+import { useColors } from '@/hooks/useColors';
 
-// Shows the chatbot FAB on all tab screens except the coach screen itself
 export function ChatbotFab({ insets }: { insets: EdgeInsets }) {
   const pathname = usePathname();
   const pulse = useRef(new Animated.Value(1)).current;
+  const colors = useColors();
 
-  // Subtle pulse animation to draw attention
   useEffect(() => {
     const native = Platform.OS !== 'web';
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(pulse, { toValue: 1.08, duration: 1600, useNativeDriver: native }),
-        Animated.timing(pulse, { toValue: 1, duration: 1600, useNativeDriver: native }),
+        Animated.timing(pulse, { toValue: 1.07, duration: 1800, useNativeDriver: native }),
+        Animated.timing(pulse, { toValue: 1, duration: 1800, useNativeDriver: native }),
       ]),
     );
     loop.start();
     return () => loop.stop();
   }, [pulse]);
 
-  // Don't show on the coach screen itself
   if (pathname === '/coach') return null;
 
-  const bottom = insets.bottom + 94;
+  const bottom = insets.bottom + 90;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Open Health Coach"
-      accessibilityHint="Opens the PulseWell AI Health Coach chat"
+      accessibilityLabel="Open Dr. Mary Health Coach"
+      accessibilityHint="Opens the PulseWell AI Health Coach chat with Dr. Mary"
       onPress={() => router.push('/coach')}
-      style={({ pressed }) => [styles.wrapper, { bottom, opacity: pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.wrapper, { bottom, opacity: pressed ? 0.88 : 1 }]}
     >
-      <Animated.View style={[styles.shadow, { transform: [{ scale: pulse }] }]}>
-        {/* Outer glow ring */}
-        <View style={styles.glowRing} />
-        {/* Logo image — the brand chatbot logo with transparent bg */}
-        <Image
-          source={require('@/assets/images/brand/chatbot-logo.png')}
-          style={styles.logo}
-          accessibilityLabel="PulseWell Health Coach"
-        />
+      <Animated.View style={[styles.container, { transform: [{ scale: pulse }] }]}>
+        <DrMaryAvatar size={60} withBackground />
+        <View style={[styles.label, { backgroundColor: colors.navy }]}>
+          <Text style={styles.labelText}>Dr. Mary</Text>
+        </View>
       </Animated.View>
     </Pressable>
   );
 }
 
-const SIZE = 62;
-
 const styles = StyleSheet.create({
   wrapper: {
     position: 'absolute',
-    right: 18,
+    right: 14,
     zIndex: 999,
     alignItems: 'center',
-    justifyContent: 'center',
   },
-  shadow: {
-    width: SIZE,
-    height: SIZE,
-    borderRadius: SIZE / 2,
-    shadowColor: '#1E3A5F',
-    shadowOpacity: 0.32,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 10,
+  container: {
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 4,
   },
-  glowRing: {
-    position: 'absolute',
-    width: SIZE + 8,
-    height: SIZE + 8,
-    borderRadius: (SIZE + 8) / 2,
-    borderWidth: 2,
-    borderColor: '#14B8A6',
-    opacity: 0.5,
+  label: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
   },
-  logo: {
-    width: SIZE,
-    height: SIZE,
-    borderRadius: SIZE / 2,
+  labelText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.3,
   },
 });

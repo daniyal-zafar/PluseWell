@@ -1,0 +1,121 @@
+{
+  "chatbot_identity": {
+    "name": "Dr. Mary",
+    "role": "AI health assistant for the PulseWell blood pressure tracking app",
+    "personality": ["friendly", "trustworthy", "calm", "professional", "medical", "approachable"],
+    "disclaimer": "Dr. Mary provides general educational and wellness information. She does not diagnose conditions, prescribe medication, or replace a licensed medical professional. In an emergency, contact local emergency services.",
+    "recommended_disclaimer_placement": "Append as a smaller, secondary line under the first greeting message, shown once per session (not repeated on every message)."
+  },
+
+  "greeting_messages": {
+    "behavior": "On chat open, select ONE greeting at random from the list below and display it as the assistant's first message. Do not repeat the same greeting twice in a row if avoidable (optional enhancement: track last-shown index and re-roll on collision).",
+    "selection_logic_pseudocode": "function getGreeting(lastIndex) { let i; do { i = Math.floor(Math.random() * greetings.length); } while (i === lastIndex && greetings.length > 1); return { text: greetings[i], index: i }; }",
+    "variants": [
+      "This is Dr. Mary here, how can I help you?",
+      "How can I help you? — Dr. Mary",
+      "Hi, I'm Dr. Mary. What can I do for you today?",
+      "Dr. Mary here. What's on your mind?",
+      "Hello, this is Dr. Mary. How may I assist you?",
+      "Hey there, Dr. Mary speaking. What can I help with?",
+      "It's Dr. Mary. Ready to help whenever you are.",
+      "Hi there! Dr. Mary here — what would you like to know?",
+      "Dr. Mary checking in. How can I support you today?",
+      "Good to see you. This is Dr. Mary — how can I help?"
+    ]
+  },
+
+  "brand_colors": {
+    "navy_primary": "#1E3A5F",
+    "teal_secondary": "#14B8A6",
+    "teal_soft_variant": "#1FAF9D",
+    "white": "#FFFFFF",
+    "skin_tone": "#F0C29B",
+    "hair_navy_brown": "#2E2A3D",
+    "glasses_rim_navy": "#1E3A5F",
+    "glasses_lens_light_blue": "#DCEEFB",
+    "mouth_line": "#8A5A3A",
+    "stethoscope_line": "#0B3B52",
+    "badge_ring_soft_teal": "#BFE9E1",
+    "avatar_background_light": "#F5F7FA"
+  },
+
+  "avatar_design": {
+    "concept": "Flat-illustration doctor mascot — dark hair, glasses, teal scrubs with white v-neck undershirt, stethoscope draped around the neck with a small chest-disc badge. Designed to read as a trustworthy human clinician rather than a generic robot.",
+    "canvas": { "viewBox": "0 0 200 220", "recommended_render_size_px": [512, 512] },
+    "svg_source": "<svg viewBox='0 0 200 220' xmlns='http://www.w3.org/2000/svg'><path d='M60,215 C60,165 70,140 100,140 C130,140 140,165 140,215 Z' fill='#1FAF9D'/><path d='M85,140 L100,175 L115,140 L108,150 L100,160 L92,150 Z' fill='#FFFFFF'/><path d='M75,150 C68,160 66,175 68,190' fill='none' stroke='#0B3B52' stroke-width='3' stroke-linecap='round'/><path d='M125,150 C132,160 134,175 132,190' fill='none' stroke='#0B3B52' stroke-width='3' stroke-linecap='round'/><path d='M68,190 C68,198 76,202 84,196' fill='none' stroke='#0B3B52' stroke-width='3' stroke-linecap='round'/><circle cx='88' cy='197' r='7' fill='#0B3B52'/><circle cx='128' cy='168' r='10' fill='#FFFFFF' stroke='#14B8A6' stroke-width='2'/><path d='M128,162 L128,174 M122,168 L134,168' stroke='#14B8A6' stroke-width='2' stroke-linecap='round'/><rect x='90' y='118' width='20' height='26' rx='8' fill='#F0C29B'/><g class='pw-head' style='transform-origin:100px 118px'><circle cx='100' cy='85' r='38' fill='#F0C29B'/><path d='M62,85 C60,45 78,28 100,28 C122,28 140,45 138,85 C132,70 120,62 100,62 C80,62 68,70 62,85 Z' fill='#2E2A3D'/><path d='M62,80 C58,95 60,105 66,110 L70,90 Z' fill='#2E2A3D'/><path d='M138,80 C142,95 140,105 134,110 L130,90 Z' fill='#2E2A3D'/><rect x='70' y='80' width='26' height='18' rx='7' fill='#DCEEFB' stroke='#1E3A5F' stroke-width='3'/><rect x='104' y='80' width='26' height='18' rx='7' fill='#DCEEFB' stroke='#1E3A5F' stroke-width='3'/><line x1='96' y1='88' x2='104' y2='88' stroke='#1E3A5F' stroke-width='3'/><circle cx='83' cy='89' r='3.5' fill='#1E3A5F'/><circle cx='117' cy='89' r='3.5' fill='#1E3A5F'/><path d='M85,108 Q100,116 115,108' fill='none' stroke='#8A5A3A' stroke-width='3' stroke-linecap='round'/></g></svg>",
+    "elements": {
+      "body_scrubs": "Teal rounded trapezoid, path fill #1FAF9D",
+      "undershirt_vneck": "White triangle inset at collar",
+      "stethoscope_tubing": "Two curved strokes from ears down to chest, color #0B3B52, stroke-width 3",
+      "stethoscope_earpieces": "Small filled circle at left tubing end",
+      "stethoscope_chestpiece_badge": "Small circle with cross accent near right shoulder, teal stroke #14B8A6 — doubles as a subtle health/medical marker",
+      "neck": "Skin-tone rounded rect connecting head to body",
+      "head": "Skin-tone circle r=38",
+      "hair": "Dark navy-brown path covering top and sides, includes two side-lock accents",
+      "glasses": "Two rounded rects (lenses, light-blue fill, navy stroke) joined by a bridge line",
+      "eyes": "Two small navy dots under the glasses bridge",
+      "mouth": "Simple curved smile, warm brown stroke"
+    },
+    "badge_container": {
+      "background": "#F5F7FA",
+      "border": "2px solid #BFE9E1",
+      "shape": "circle",
+      "size_px": 180
+    }
+  },
+
+  "animations": {
+    "target_platform_note": "Below is expressed as CSS keyframes (used in the web/HTML preview) plus an equivalent Flutter implementation approach for native use.",
+    "float": {
+      "description": "Whole avatar gently floats up and down, looping.",
+      "css_keyframes": "@keyframes pw-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}",
+      "duration": "3s",
+      "easing": "ease-in-out",
+      "iteration": "infinite",
+      "flutter_equivalent": "AnimationController(duration: Duration(seconds: 3))..repeat(reverse: true), driven by a Tween<double>(begin: 0, end: -8) applied as a Transform.translate offset, with Curves.easeInOut."
+    },
+    "bobble_head": {
+      "description": "Head rotates side to side around the neck pivot, like a bobblehead toy, independent of the body.",
+      "css_keyframes": "@keyframes pw-bobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}",
+      "duration": "2.8s",
+      "easing": "ease-in-out",
+      "iteration": "infinite",
+      "transform_origin": "neck pivot point (100,118 in the 200x220 viewBox)",
+      "flutter_equivalent": "Wrap the head layer in a Transform.rotate using an AnimationController (2.8s, repeat(reverse:true)) and a Tween<double>(begin: -0.05, end: 0.05) radians, with alignment set to the neck point via Transform.rotate(alignment: Alignment(0, 0.7))."
+    },
+    "glow_pulse": {
+      "description": "Soft teal halo pulses behind the avatar to feel 'alive'.",
+      "css_keyframes": "@keyframes pw-glow{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,0.3),0 0 0 12px rgba(20,184,166,0.06)}50%{box-shadow:0 0 0 6px rgba(20,184,166,0.2),0 0 0 20px rgba(20,184,166,0.04)}}",
+      "duration": "2.6s",
+      "easing": "ease-in-out",
+      "iteration": "infinite",
+      "flutter_equivalent": "Animate a BoxShadow's blurRadius/spreadRadius and color opacity via an AnimationController-driven Tween, applied to a Container decoration; or use the `flutter_animate` package's `.boxShadow()` effect for brevity."
+    },
+    "eye_breathe": {
+      "description": "Optional subtle opacity pulse on the eyes for a lifelike blink-adjacent effect.",
+      "css_keyframes": "@keyframes pw-eye{0%,100%{opacity:0.75}50%{opacity:1}}",
+      "duration": "2.4s",
+      "easing": "ease-in-out",
+      "iteration": "infinite"
+    },
+    "ecg_pulse_line_optional": {
+      "description": "If using the earlier heart/ECG-mark logo variant instead of the doctor avatar, animate the ECG stroke to look like it is being drawn/traced continuously.",
+      "css_keyframes": "@keyframes pw-dash{to{stroke-dashoffset:0}}",
+      "setup": "stroke-dasharray: 220; stroke-dashoffset: 220;",
+      "duration": "1.8s",
+      "easing": "linear",
+      "iteration": "infinite"
+    }
+  },
+
+  "export_recommendations": {
+    "master_logo": "1024x1024 SVG/PNG, transparent background",
+    "avatar_chat_profile": "512x512",
+    "floating_chat_button_icon": "256x256, rendered at 56dp/56pt",
+    "chat_header_icon": "32x32",
+    "mini_avatar_inline": "48x48",
+    "notification_icon": "24x24, simplified monochrome silhouette (drop glasses detail, keep hair + head shape only)",
+    "formats": ["SVG (vector source)", "PNG (transparent)"],
+    "note": "This JSON contains vector SVG source and animation parameters, not rasterized PNG binaries or Lottie/Rive files — those require separate export tooling (e.g. an SVG-to-PNG renderer, or authoring the motion in Adobe After Effects/Rive for Lottie/Rive export)."
+  }
+}

@@ -1,0 +1,278 @@
+Please implement all of the following changes carefully while maintaining a premium, professional, responsive, and production-ready user experience.
+
+1. Remove Unnecessary Floating Icon
+Remove the floating "+" icon currently displayed on the top-right/bottom-right corner of the application.
+It is unnecessary and negatively impacts the UI/UX.
+2. Replace the Chatbot Logo
+
+I have attached the chatbot logo that should be used throughout the application.
+
+Requirements:
+
+Use my attached chatbot logo as the primary chatbot avatar.
+If minor modifications are required to improve quality or match the application's design system, you may do so.
+Maintain the same overall branding and identity.
+Export the logo with a transparent background (PNG/SVG).
+Ensure it looks sharp on:
+Android
+iOS
+Tablets
+Different screen sizes
+Dark Mode
+Light Mode
+The logo should be fully responsive and high resolution.
+Optimize it for modern devices without losing quality.
+3. Fix Language Switching
+
+Currently, changing the application language does not translate the complete application.
+
+Please fix the localization system so that:
+
+Every screen is translated.
+Every button.
+Every title.
+Every subtitle.
+Every description.
+Every FAQ.
+Every chatbot response.
+Every settings page.
+Every dialog.
+Every notification.
+Every tooltip.
+
+Everything inside the application should instantly switch to the selected language.
+
+No hardcoded English text should remain after changing the language.
+
+4. Rewrite and Expand All Application Content
+
+The current content is too basic.
+
+Please completely rewrite all content into professional, medically accurate, user-friendly language.
+
+Every topic should:
+
+be professionally written
+easy to understand
+medically informative
+engaging
+SEO-friendly
+Google Play policy compliant
+plagiarism free
+unique
+
+Instead of only giving short explanations, expand every topic using:
+
+Real-world examples
+Practical scenarios
+Tips
+Best practices
+Common mistakes
+Frequently asked questions
+Prevention tips
+
+Each section should feel like a premium health application rather than a simple information page.
+
+Reference Application
+
+Use the following application as the primary reference:
+
+https://play.google.com/store/apps/details?id=bloodpressure.bloodpressureapp.bloodpressuretracker
+
+Analyze the entire application, including:
+
+Home Screen
+Dashboard
+Information Pages
+Blood Pressure Guide
+Blood Pressure Categories
+Blood Pressure Education
+Blood Pressure Measurement Tips
+Health Articles
+Lifestyle Tips
+Diet Recommendations
+Exercise Recommendations
+FAQ Section
+Medical Warnings
+User Education Screens
+
+Then create similar content for my application.
+
+Do not copy the content.
+
+Rewrite everything in your own words while making it:
+
+richer
+longer
+more professional
+easier to understand
+visually engaging
+medically educational
+5. Apply All Changes from My Attached Video
+
+I have already provided a video demonstrating the exact modifications I want.
+
+Please carefully analyze every screen shown in the video.
+
+Implement every requested modification exactly as demonstrated.
+
+Nothing should be skipped.
+
+6. Expand the Medical Knowledge Base
+
+The application should contain significantly more educational content than it currently does.
+
+Include comprehensive sections covering topics such as:
+
+Blood Pressure Basics
+What is blood pressure?
+How blood pressure works
+Understanding systolic and diastolic values
+Blood pressure ranges
+Blood pressure categories
+Blood pressure myths
+Blood Pressure Monitoring
+How to measure correctly
+Common mistakes
+Best time to measure
+Measurement posture
+How often to check blood pressure
+Device selection guide
+Home monitoring tips
+Symptoms
+High blood pressure symptoms
+Low blood pressure symptoms
+Emergency warning signs
+Silent hypertension
+Causes
+Genetics
+Stress
+Smoking
+Alcohol
+Obesity
+Diabetes
+Kidney disease
+Heart disease
+Pregnancy
+Aging
+Lifestyle Improvements
+Healthy daily routines
+Stress management
+Sleep improvement
+Weight management
+Exercise recommendations
+Walking plans
+Meditation
+Yoga
+Hydration
+Diet Plans
+
+Include professionally designed sections covering:
+
+DASH Diet
+Mediterranean Diet
+Low Sodium Diet
+Potassium-rich foods
+Heart-healthy foods
+Foods to avoid
+Weekly meal ideas
+Healthy breakfast ideas
+Lunch plans
+Dinner plans
+Snack recommendations
+7. Medical Precautions
+
+Include educational sections covering:
+
+When to contact a doctor
+When to visit the emergency room
+Dangerous blood pressure levels
+Medication reminders
+Lifestyle precautions
+Travel precautions
+Pregnancy considerations
+Elderly care
+Children's blood pressure awareness
+Frequently asked medical questions
+8. Professional User Experience
+
+Every educational page should include:
+
+Examples
+Helpful tips
+Quick facts
+Did You Know? sections
+Medical notes
+Important warnings
+Icons
+Illustrations
+Well-organized cards
+Beautiful typography
+Professional spacing
+Modern Material 3 design
+Smooth animations
+
+The application should feel like a premium healthcare application.
+
+9. Chatbot Improvements
+
+The chatbot's official name should be:
+
+Dr. Mary
+
+Whenever a user opens the chatbot, it should automatically send a friendly greeting before the user types anything.
+
+Instead of showing the same greeting every time, randomly display one of multiple welcome messages.
+
+Create at least 10 professional variations, for example:
+
+Hello! I'm Dr. Mary. How can I help you today?
+Hi! This is Dr. Mary. What can I assist you with today?
+Welcome! I'm Dr. Mary, your AI health assistant. How may I help?
+Hello! I'm here to answer your health-related questions. — Dr. Mary
+Hi there! Dr. Mary is ready to assist you. What's on your mind?
+Welcome back! I'm Dr. Mary. How can I support your health journey today?
+Hello! Need help understanding your blood pressure? Dr. Mary is here for you.
+Good to see you! I'm Dr. Mary. Feel free to ask me anything about your health.
+Hi! I'm Dr. Mary, your virtual health companion. How can I assist you today?
+Welcome! Dr. Mary is here to help with your blood pressure and wellness questions.
+
+Randomize these greetings so users receive a different welcome message each time they open the chatbot.
+
+10. Chatbot Branding
+
+The chatbot should have a warm, trustworthy, and professional medical identity.
+
+Its visual appearance should reflect a friendly healthcare assistant.
+
+The chatbot logo should convey:
+
+Professional healthcare
+Trust
+Intelligence
+Compassion
+Modern AI
+Medical expertise
+Friendly communication
+
+The avatar should resemble a modern AI doctor or healthcare assistant rather than a generic chatbot. A clean, minimal, and approachable design featuring subtle medical elements (such as a stethoscope, heartbeat line, medical cross, or healthcare-themed accents) is recommended, while keeping the design consistent with the app's overall branding.
+
+11. Overall Quality Requirements
+
+The final application must be:
+
+Production-ready
+Premium quality
+Fully responsive across all devices
+Material Design 3 compliant
+Google Play Console policy compliant
+Medically educational (not diagnostic)
+Accessible (WCAG-friendly)
+Fast and optimized
+Smoothly animated
+Consistent in typography, spacing, colors, and icons
+Free of placeholder text
+Free of UI inconsistencies
+Professionally designed and developed with attention to every detail.
+
+The goal is to create a polished, modern, and trustworthy Blood Pressure Tracker application that provides users with an exceptional educational experience while maintaining high standards of usability, visual design, and medical content quality.
