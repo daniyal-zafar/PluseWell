@@ -1,0 +1,1264 @@
+{
+  "knowledge_base": {
+    "name": "PulseWell BRD Knowledge Base",
+    "description": "Chunked RAG-ready knowledge base derived from the Enterprise Business Requirements Document for the PulseWell (Blood Pressure Tracker) application, for grounding the PulseWell AI Health Coach / chatbot.",
+    "source_document": "Enterprise_BRD_BloodPressureTracker.docx",
+    "chatbot_context": {
+      "app_name": "PulseWell",
+      "domain": "Blood pressure monitoring & health tracking",
+      "chatbot_role": "AI Health Coach — data-grounded, educational, explicitly non-diagnostic. Must escalate acute-symptom inputs to a 'seek care' message rather than advising on them, and must always show a disclaimer that it is not a substitute for a licensed medical professional.",
+      "disclaimer": "This assistant provides general educational and wellness information based on the PulseWell product specification. It does not diagnose conditions, prescribe medication, or replace professional medical advice."
+    },
+    "total_chunks": 74,
+    "chunking_strategy": "One chunk per document subsection (by Word heading level), tables preserved inline within their originating section, ordered as in source document.",
+    "records": [
+      {
+        "id": "brd-001",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "Document Header",
+        "heading_level": 1,
+        "content": "ENTERPRISE BUSINESS REQUIREMENTS DOCUMENT\nBlood Pressure Tracker — Reverse-Engineered Product Analysis, Rebuild Specification, Healthcare Marketplace Expansion & Brand Relaunch\nSource application analyzed: bloodpressure.bloodpressureapp.bloodpressuretracker (Google Play)\nPrepared by: Product, Engineering, UX & Business Strategy Team\nClassification: Internal / Confidential — Build Specification v1.0",
+        "keywords": [
+          "blood pressure",
+          "brand",
+          "marketplace"
+        ],
+        "word_count": 42,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-002",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "1. Executive Summary",
+        "heading_level": 1,
+        "content": "This Business Requirements Document (BRD) reverse-engineers the Android application listed on the Google Play Store as \"Blood Pressure Tracker\" (package: bloodpressure.bloodpressureapp.bloodpressuretracker) and documents it to the depth required for an independent team — designers, engineers, QA, data/analytics staff, and AI coding agents — to rebuild an equivalent-or-better product without access to the original source code. Because the original binary and backend are not available for direct decompilation in this exercise, the specification below is built from the observable product category, the conventions of every mainstream consumer health-tracking app in this class (blood pressure / vitals loggers), and general knowledge of Play Store health-app UX patterns, monetization models, and mobile architecture. Every inferred item is marked implicitly as a reconstruction, not a confirmed fact about the original app's internals; teams using this BRD to build a competing or successor product should treat Section 20 (Feature Gap Analysis) and Section 21 (Healthcare Marketplace) as the primary source of new differentiated value, since those are original proposals rather than reconstructions of the existing app.\nThe document is organized into 27 major sections covering business strategy, UX and information architecture, functional and non-functional requirements, a full data model, REST API specification, UI component library, health-domain feature detail, reporting/export, notifications, analytics, security, QA, roadmap, a competitive gap analysis with proposed AI and marketplace features, a monetization plan, technical architecture recommendations, risk analysis, and a rebranding exercise with 20 candidate names.",
+        "keywords": [
+          "API",
+          "QA",
+          "blood pressure",
+          "brand",
+          "data model",
+          "marketplace",
+          "monetization",
+          "notification",
+          "report",
+          "risk",
+          "roadmap",
+          "security"
+        ],
+        "word_count": 235,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-003",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.1 Business Vision",
+        "heading_level": 2,
+        "content": "To become the everyday companion for people managing hypertension and cardiovascular health — turning a simple logging habit into measurable, doctor-trusted health outcomes.",
+        "keywords": [
+          "hypertension"
+        ],
+        "word_count": 23,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-004",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.2 Mission",
+        "heading_level": 2,
+        "content": "Make blood pressure monitoring effortless, understandable, and actionable for every user, regardless of health literacy, by combining simple manual/connected logging with clear trends, timely reminders, and (in the expanded product) direct access to human and AI health guidance.",
+        "keywords": [
+          "blood pressure",
+          "reminder"
+        ],
+        "word_count": 38,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-005",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.3 Target Audience",
+        "heading_level": 2,
+        "content": "- Primary: Adults 35–70 diagnosed with or at risk of hypertension, self-monitoring at home per physician instruction.\n- Secondary: Adult children/caregivers tracking blood pressure for aging parents.\n- Tertiary: Fitness- and wellness-conscious adults 25–45 tracking BP alongside weight, heart rate, and general vitals preventatively.\n- Quaternary (B2B expansion): Independent physicians, hypertension clinics, and small telehealth practices seeking a lightweight patient-engagement tool.",
+        "keywords": [
+          "BP",
+          "blood pressure",
+          "hypertension",
+          "risk"
+        ],
+        "word_count": 61,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-006",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.4 Primary Problems Solved",
+        "heading_level": 2,
+        "content": "- Patients forget to measure BP consistently at the same time/conditions, producing noisy, clinically unreliable data.\n- Paper logs and generic notes apps are hard to review, don't show trends, and are not shareable with a doctor.\n- Users don't understand what their systolic/diastolic numbers mean or when a reading is dangerous.\n- There is no easy way to turn raw readings into a doctor-ready report before an appointment.\n- Users lack an easy path to a hypertension specialist, nutritionist, or coach without leaving the app and searching separately.",
+        "keywords": [
+          "BP",
+          "diastolic",
+          "hypertension",
+          "report",
+          "systolic"
+        ],
+        "word_count": 89,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-007",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.5 Competitive Advantages (Target State)",
+        "heading_level": 2,
+        "content": "- Fastest logging flow in the category (sub-10-second entry with smart defaults).\n- Clinically-styled trend visualizations that map directly to how physicians think about BP (AHA/ESC categories).\n- One-tap doctor-ready PDF report generation.\n- Only app in category to bundle an in-app marketplace for booking real cardiologists/hypertension coaches (Section 21).\n- AI health coach grounded in the user's own historical data rather than generic tips.",
+        "keywords": [
+          "BP",
+          "PDF",
+          "booking",
+          "hypertension",
+          "marketplace",
+          "report"
+        ],
+        "word_count": 65,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-008",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.6 Value Proposition",
+        "heading_level": 2,
+        "content": "\"Know your numbers, understand what they mean, and do something about them — all in one app.\" The product removes friction from logging, adds clinical clarity to interpretation, and closes the loop by connecting users to care.",
+        "keywords": [],
+        "word_count": 37,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-009",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.7 Revenue Strategy",
+        "heading_level": 2,
+        "content": "[TABLE]\nStream | Description | Est. Contribution\nSubscription (Premium) | Monthly/Yearly/Family/Lifetime tiers unlocking unlimited history, advanced analytics, PDF/CSV export, and ad removal. | 55%\nMarketplace commission | Booking fee / commission on appointments and coaching sessions booked through the in-app healthcare marketplace. | 20%\nNon-intrusive ads (free tier) | Native/banner ads shown only to non-subscribers, capped in health-sensitive screens. | 10%\nAffiliate & partnerships | Referral revenue from BP monitor hardware, pharmacy partners, and lab-test partners. | 10%\nEnterprise/B2B licensing | White-labeled version or clinic-facing dashboard sold to small practices. | 5%",
+        "keywords": [
+          "BP",
+          "PDF",
+          "booking",
+          "dashboard",
+          "marketplace",
+          "premium",
+          "subscription"
+        ],
+        "word_count": 92,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-010",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.8 Premium Strategy",
+        "heading_level": 2,
+        "content": "Freemium with a generous but clearly bounded free tier (e.g., 30 days of visible history, 1 export/month, ads) engineered to demonstrate value quickly, then present upgrade prompts at natural high-intent moments: exporting a report before a doctor visit, viewing a locked historical trend, or hitting a reminder limit.",
+        "keywords": [
+          "premium",
+          "reminder",
+          "report"
+        ],
+        "word_count": 48,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-011",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.9 Retention Strategy",
+        "heading_level": 2,
+        "content": "- Daily logging streaks with non-punitive streak-repair grace period.\n- Weekly personalized insight notification summarizing trend direction.\n- Progressive health score that visibly improves with consistent logging and in-range readings.\n- Re-engagement notifications tuned by predicted churn risk, not fixed schedules.",
+        "keywords": [
+          "notification",
+          "risk"
+        ],
+        "word_count": 41,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-012",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.10 Growth Strategy",
+        "heading_level": 2,
+        "content": "- ASO targeting high-intent health search terms (\"blood pressure log\", \"hypertension tracker\").\n- Shareable doctor-report artifact acts as organic word-of-mouth touchpoint.\n- Referral program: family accounts incentivize inviting relatives who also need BP tracking.\n- Content marketing via in-app Health Articles module repurposed to SEO blog content.",
+        "keywords": [
+          "BP",
+          "blood pressure",
+          "hypertension",
+          "report"
+        ],
+        "word_count": 47,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-013",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "2. Business Analysis > 2.11 Marketing Strategy",
+        "heading_level": 2,
+        "content": "- Performance marketing on health/wellness verticals with a clear CAC ceiling tied to LTV of a Premium subscriber.\n- Partnerships with pharmacies and BP monitor manufacturers for co-branded bundles.\n- Physician/clinic outreach for the B2B marketplace side, generating supply-side liquidity before demand-side marketing.",
+        "keywords": [
+          "BP",
+          "brand",
+          "marketplace",
+          "premium"
+        ],
+        "word_count": 43,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-014",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.1 Information Architecture",
+        "heading_level": 2,
+        "content": "Bottom-tab navigation with 4–5 primary destinations is the category standard: Dashboard (Home), History/Calendar, Add Entry (center FAB), Reports/Insights, and Profile/More. All secondary flows (Settings, Subscription, Help, Export) hang off Profile/More as a stack, not as additional tabs, to keep the tab bar uncluttered.",
+        "keywords": [
+          "dashboard",
+          "report",
+          "subscription"
+        ],
+        "word_count": 43,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-015",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.2 Primary User Journeys > First-Time Experience",
+        "heading_level": 3,
+        "content": "- Splash → Onboarding carousel (3–4 screens: value prop, how logging works, privacy assurance) → Permissions (notifications, optional health-app sync) → Optional account creation / Guest mode → Profile basics (age, sex, height/weight, existing hypertension diagnosis, target BP if known) → First BP entry prompt → Dashboard with empty/first-entry state.",
+        "keywords": [
+          "BP",
+          "dashboard",
+          "hypertension",
+          "notification",
+          "onboarding"
+        ],
+        "word_count": 50,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-016",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.2 Primary User Journeys > Daily Habit Loop",
+        "heading_level": 3,
+        "content": "- Reminder notification fires at user-set measurement time → tap opens Add Entry pre-filled with time/context → user enters systolic/diastolic/pulse → app shows instant classification (Normal/Elevated/Stage 1/Stage 2/Crisis) and a one-line insight → streak counter increments → optional prompt to log context (medication taken, mood, activity).",
+        "keywords": [
+          "diastolic",
+          "notification",
+          "pulse",
+          "reminder",
+          "systolic"
+        ],
+        "word_count": 46,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-017",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.2 Primary User Journeys > Pre-Doctor-Visit Journey",
+        "heading_level": 3,
+        "content": "- User opens Reports → selects date range → taps Generate Doctor Report → PDF preview → Share via email/print/cloud → optional: book a follow-up appointment directly from the report screen via the Marketplace module.",
+        "keywords": [
+          "PDF",
+          "marketplace",
+          "report"
+        ],
+        "word_count": 35,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-018",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.3 Habit Loop / Behavioral Psychology",
+        "heading_level": 2,
+        "content": "- Trigger: scheduled reminder notification tied to the user's stated measurement routine (e.g., \"after waking\", \"before bed\").\n- Action: a sub-10-second logging flow (numeric keypad, smart last-value defaults, single required screen).\n- Variable reward: an immediate, context-aware micro-insight (\"Your average is trending down this week\") rather than a generic \"saved\" toast.\n- Investment: growing historical graph and streak, which increases switching cost and reinforces the habit.",
+        "keywords": [
+          "notification",
+          "reminder"
+        ],
+        "word_count": 66,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-019",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.4 Color Psychology & Typography",
+        "heading_level": 2,
+        "content": "- Primary palette avoids alarming reds as a base brand color (reserved strictly for Hypertensive Crisis state) — a calming clinical blue/teal signals trust and medical credibility.\n- Status colors follow AHA BP category convention: green (normal), yellow (elevated), orange (stage 1), red (stage 2), dark red/flag (crisis) — consistent everywhere a reading is shown.\n- Typography: a rounded, highly legible sans-serif at generous sizes by default, since the audience skews older; numeric displays (the BP reading itself) use a larger, tabular-figure weight for at-a-glance readability.",
+        "keywords": [
+          "BP",
+          "brand"
+        ],
+        "word_count": 86,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-020",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.5 Accessibility",
+        "heading_level": 2,
+        "content": "- Minimum touch target 48x48dp; body text no smaller than 16sp with a user-adjustable text-scale option independent of OS settings.\n- Full screen-reader labeling for chart data points (not just visual bars) — trend charts must expose an equivalent data table for TalkBack/VoiceOver users.\n- Color is never the sole indicator of BP category; an icon/label always accompanies the color.\n- Support for OS-level large fonts, high-contrast mode, and reduced-motion preference (disables chart entrance animations).",
+        "keywords": [
+          "BP"
+        ],
+        "word_count": 75,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-021",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "3. Product & UX Analysis > 3.6 Empty, Loading, Error & Success States",
+        "heading_level": 2,
+        "content": "[TABLE]\nState | Where it appears | Design intent\nEmpty | Dashboard/History before first entry | Friendly illustration + single primary CTA \"Log your first reading\"; no dead-end screens.\nLoading (skeleton) | Dashboard, History, Reports while data/charts compute | Skeleton shimmer matching final layout, not a spinner, to reduce perceived wait.\nLoading (sync) | Cloud backup / marketplace search | Inline progress bar with cancel option after 5s.\nError — no connection | Any network call | Non-blocking banner; app remains usable offline, queued actions sync later.\nError — invalid input | Add Entry form | Inline field-level message, submit disabled until resolved; never a blocking modal for simple validation.\nError — server/API failure | Reports generation, marketplace booking | Retry button + \"contact support\" link after 2 failed retries.\nSuccess | Entry saved, report generated, booking confirmed | Lightweight confirmation (snackbar or subtle animation), never a full-screen interstitial for routine actions.",
+        "keywords": [
+          "API",
+          "booking",
+          "dashboard",
+          "marketplace",
+          "report"
+        ],
+        "word_count": 152,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-022",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "4. Complete Screen Inventory",
+        "heading_level": 1,
+        "content": "Every screen, sheet, and dialog required to fully reconstruct the app. \"State variants\" lists the empty/loading/error/success variants that must be designed for that screen where applicable.\n[TABLE]\n# | Screen | Purpose | State variants\n1 | Splash | Brand moment + auth/session check + remote config fetch | Loading only\n2 | Onboarding carousel | Communicate value prop, build trust, set expectations | N/A\n3 | Permissions (notifications) | Request reminder permission with rationale screen first | Granted / Denied fallback\n4 | Permissions (health sync) | Optional Google Fit/Apple Health/Samsung Health linking | Granted / Denied / Not supported\n5 | Sign up / Log in | Email, Google, Apple sign-in; Guest mode entry | Error (invalid creds), loading\n6 | Profile setup wizard | Age, sex, height, weight, diagnosis, target BP, measurement routine | Validation error\n7 | Dashboard / Home | Latest reading, quick-add, mini trend, today's reminders | Empty, loading, error\n8 | Add BP Entry | Systolic/diastolic/pulse input + context (arm, position, medication, mood, notes, tags) | Validation error, success\n9 | Entry detail / Edit | View or edit a single past entry | Not found, delete-confirm\n10 | History (list) | Chronological list with filters | Empty, loading\n11 | Calendar view | Month grid with color-coded day dots by BP category | Empty day, multi-entry day\n12 | Graphs / Trends | Line/bar charts for BP, pulse, weight over selectable ranges | No data, insufficient data for range\n13 | Statistics summary | Averages, min/max, standard deviation, time-in-range % | Insufficient data\n14 | Insights / AI summary | Natural-language interpretation of recent trend | No insight available yet\n15 | Health Articles / Knowledge hub | Curated hypertension education content | Empty (offline), loading\n16 | Article detail | Full article view with related-article suggestions | N/A\n17 | Reports | Date-range picker + report type selector | Generating, error\n18 | Report preview / PDF viewer | In-app preview before export/share | Generation failed\n19 | Doctor Report share sheet | Native share sheet: email, print, cloud, marketplace booking | N/A\n20 | Medication list | User's medications with dosage/time | Empty\n21 | Add/Edit Medication | Form for medication entry | Validation error\n22 | Weight / BMI tracker | Secondary vitals module | Empty, loading\n23 | Water intake tracker | Secondary vitals module | Empty\n24 | Reminders list | All active reminders by type | Empty\n25 | Add/Edit Reminder | Time, repeat, type, label | Validation error\n26 | Notification center (in-app) | Feed of past notifications/insights | Empty\n27 | Profile | User info, avatar, health summary card | N/A\n28 | Edit Profile | Update personal/health details | Validation error\n29 | Settings (root) | Units, theme, language, backup, privacy, notifications | N/A\n30 | Units & Measurement settings | mmHg/kPa, kg/lb, cm/in | N/A\n31 | Backup & Sync settings | Cloud backup status, manual sync, restore | Sync error, syncing\n32 | Notification preferences | Per-reminder-type toggle and schedule | N/A\n33 | Theme / Appearance | Light/Dark/System, accent color (Premium) | N/A\n34 | Language / Localization | Supported locale list | N/A\n35 | Premium / Paywall | Plan comparison, pricing, CTA | Purchase pending, error\n36 | Subscription management | Current plan, renewal date, cancel/upgrade | N/A\n37 | Restore purchases | Store-driven restore flow | Error\n38 | Export data | CSV/Excel/PDF export selection | Export failed\n39 | Help / FAQ | Searchable FAQ list | No results\n40 | Contact support / Feedback | Message form, optional log attach | Sent confirmation\n41 | App rating prompt (modal) | In-context rating request after positive moments | N/A\n42 | Privacy Policy (in-app webview) | Legal | Load error\n43 | Terms of Service (in-app webview) | Legal | Load error\n44 | About / App info | Version, licenses, credits | N/A\n45 | Delete account confirmation | Destructive-action confirm modal with re-auth | Error\n46 | Emergency / High-reading alert modal | Triggered when a reading is in Crisis range | N/A\n47 | Achievement / Streak celebration modal | Positive reinforcement micro-moment | N/A\n48 | Bottom sheet: Quick actions | Long-press/FAB menu (Add BP, Weight, Medication, Note) | N/A\n49 | Bottom sheet: Filter/Sort (History) | Filter by date, tag, category; sort order | N/A\n50 | Bottom sheet: Share options | Report/entry share destinations | N/A\n51 | Dialog: Delete confirmation | Any destructive action | N/A\n52 | Dialog: Unsaved changes | Navigating away from a dirty form | N/A\n53 | Dialog: Permission rationale | Pre-OS-prompt explanation | N/A\n54 | Widget (home screen) | At-a-glance latest reading + quick add | No data\n55 | Marketplace home | Nearby providers discovery (Section 21) | Loading, empty, location denied\n56 | Provider profile | Full professional profile (Section 21) | N/A\n57 | Booking flow | Slot selection, payment, confirmation | Slot unavailable, payment error\n58 | Patient dashboard (marketplace) | Appointments, prescriptions, coaching progress | Empty\n59 | Doctor dashboard (portal, separate app/web) | Provider-side management | Empty\n60 | AI Health Coach chat | Conversational insight/coaching interface | Rate-limited, error",
+        "keywords": [
+          "BP",
+          "PDF",
+          "booking",
+          "brand",
+          "dashboard",
+          "diastolic",
+          "hypertension",
+          "marketplace",
+          "notification",
+          "onboarding",
+          "premium",
+          "provider",
+          "pulse",
+          "reminder",
+          "report",
+          "subscription",
+          "systolic"
+        ],
+        "word_count": 874,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-023",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "5. User Roles",
+        "heading_level": 1,
+        "content": "[TABLE]\nRole | Description | Key permissions\nGuest User | Unauthenticated user exploring the app with local-only, on-device data. | Log entries locally; no cloud backup, export, or marketplace booking.\nPatient (registered, free) | Authenticated end user on the free tier. | Cloud backup, limited history window, ads, 1 export/month, basic reminders.\nPremium Patient | Paid subscriber. | Unlimited history, unlimited export, advanced analytics, ad-free, priority AI coach access.\nFamily / Caregiver member | Linked account monitoring a relative's readings (with consent). | Read access to linked patient's data, alert notifications on abnormal readings, cannot edit unless granted.\nHealthcare Professional (Doctor/Coach) | Verified provider using the marketplace-side portal. | Manage profile/availability, accept bookings, message patients, issue reports/invoices.\nMedical Content Manager | Internal role curating Health Articles / Knowledge Hub. | CMS access to create/edit/publish educational content, no access to individual patient data.\nSupport Staff | Internal customer support. | View support tickets, limited read access to account metadata (not raw health readings) for troubleshooting.\nAnalytics Admin | Internal role for product analytics. | Aggregate, de-identified analytics dashboards only; no row-level PHI access by default.\nSystem Administrator | Internal platform owner. | Full backend configuration, user management, feature flags, content moderation.",
+        "keywords": [
+          "AI coach",
+          "booking",
+          "dashboard",
+          "marketplace",
+          "notification",
+          "premium",
+          "provider",
+          "reminder",
+          "report"
+        ],
+        "word_count": 200,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-024",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "6. Modules",
+        "heading_level": 1,
+        "content": "[TABLE]\nModule | Responsibility\nAuthentication | Sign-up/login (email, Google, Apple), guest mode, session/token management, account deletion.\nProfile | Personal & health profile data, target BP, units, avatar.\nBlood Pressure Tracking | Core CRUD for BP entries, classification engine, context tags.\nHeart Rate | Pulse logging, resting HR trend.\nWeight / BMI | Weight logging, BMI computation from height/weight.\nMedication | Medication list, dosage/schedule, adherence tracking, reminder linkage.\nWater Intake | Daily hydration logging and goal tracking.\nHealth Knowledge | Articles, tips, quizzes (CMS-driven).\nReports | Aggregation engine + PDF/CSV/Excel generation.\nAnalytics (in-app insights) | Trend detection, statistics, AI-generated natural-language insights.\nSettings | Units, theme, language, notification prefs, backup.\nNotifications | Local + push scheduling engine for all reminder types.\nSubscription | Billing, entitlement, plan management, store receipt validation.\nExport | Data portability in CSV/Excel/PDF, GDPR data-export compliance.\nFeedback / Support | In-app feedback capture, FAQ, ticketing handoff.\nAI | AI Health Coach, abnormal-reading detection, predictive insights.\nWidgets | Home-screen and lock-screen widgets.\nBackup | Cloud backup/restore, cross-device sync, conflict resolution.\nMarketplace (new) | Provider discovery, booking, payments, dashboards (Section 21).\nCommunity (new) | Support groups, challenges, following doctors/coaches (Section 21).",
+        "keywords": [
+          "BP",
+          "GDPR",
+          "PDF",
+          "blood pressure",
+          "booking",
+          "dashboard",
+          "marketplace",
+          "notification",
+          "provider",
+          "pulse",
+          "reminder",
+          "report",
+          "subscription"
+        ],
+        "word_count": 190,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-025",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "7. Functional Requirements",
+        "heading_level": 1,
+        "content": "Core features are specified below in full detail (purpose, business rules, workflow, inputs/outputs, validation, error cases, dependencies, acceptance criteria, priority, edge cases, success criteria). Remaining features are summarized in the requirements table that follows for traceability.",
+        "keywords": [],
+        "word_count": 36,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-026",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "7. Functional Requirements > 7.1 Log Blood Pressure Entry",
+        "heading_level": 2,
+        "content": "Purpose\nAllow a user to record a systolic/diastolic/pulse reading with minimal friction so that logging becomes a sustainable daily habit.\nBusiness Rules\n- Systolic must be numerically greater than diastolic.\n- Systolic accepted range: 60–260 mmHg; diastolic: 30–180 mmHg; pulse: 30–220 bpm — values outside are rejected, not silently clamped.\n- Every entry is timestamped automatically but the timestamp is user-editable to allow logging a reading taken earlier.\n- Classification (Normal/Elevated/Stage 1/Stage 2/Crisis) is computed at save time using standard AHA thresholds and stored alongside the entry so historical trends remain stable even if thresholds are later updated.\nWorkflow\n- 1. User taps FAB or reminder notification.\n- 2. Numeric keypad opens with systolic field focused; last-used arm/position pre-selected.\n- 3. User enters systolic, diastolic, optional pulse.\n- 4. User optionally expands 'Add details' for medication-taken, arm, position, mood, tags, notes.\n- 5. User taps Save.\n- 6. App computes classification, persists locally, queues cloud sync, shows confirmation + micro-insight.\nInputs\n- Systolic (int)\n- Diastolic (int)\n- Pulse (int, optional)\n- Timestamp (defaults to now, editable)\n- Arm (left/right)\n- Position (sitting/standing/lying)\n- Medication taken (bool)\n- Mood/notes/tags (optional text)\nOutputs\n- Persisted BP entry record\n- Computed BP category badge\n- Updated dashboard trend\n- Optional abnormal-reading alert\nValidations\n- Range checks per field\n- Systolic > diastolic\n- Timestamp not in the future beyond a small clock-skew tolerance\nError Cases\n- Out-of-range value → inline error, block save\n- Systolic ≤ diastolic → inline error\n- Offline save failure → local save still succeeds, sync retried later\nDependencies\n- Local database\n- Classification engine\n- Notification engine (for abnormal alert)\n- Sync/backup module\nAcceptance Criteria\n- A valid entry is saved and visible on Dashboard/History within 1 second, online or offline.\n- Invalid values are rejected with a specific, field-level message.\nPriority: P0 — Core\nEdge Cases\n- User logs two entries within the same minute (both retained, not overwritten).\n- User edits an old entry's timestamp to a date before account creation (allowed, flagged as backfilled).\n- Extremely high/low value within physiological range but medically alarming (e.g., 190/120) → triggers Crisis-range flow, not just a validation warning.\nSuccess Criteria\n- ≥70% of active users log at least 3x/week (category benchmark for sustained engagement).\n- Median entry completion time under 10 seconds.",
+        "keywords": [
+          "BP",
+          "blood pressure",
+          "dashboard",
+          "diastolic",
+          "notification",
+          "pulse",
+          "reminder",
+          "systolic"
+        ],
+        "word_count": 385,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-027",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "7. Functional Requirements > 7.2 Trends & Graphs",
+        "heading_level": 2,
+        "content": "Purpose\nTurn raw entries into visual trends so users and their doctors can identify patterns over time.\nBusiness Rules\n- Minimum of 3 data points required to render a trend line; fewer shows an 'insufficient data' state.\n- Free tier limited to a 30-day rolling window; Premium unlocks full history and custom ranges.\n- Systolic and diastolic are plotted as separate series on the same chart with a shaded target-range band.\nWorkflow\n- 1. User opens Graphs tab\n- 2. Selects metric (BP/pulse/weight) and range (week/month/quarter/year/custom)\n- 3. Chart renders with target band and average line\n- 4. User can tap a point to see that entry's detail\nInputs\n- Selected metric\n- Selected date range\n- Underlying entry data\nOutputs\n- Rendered line/bar chart\n- Summary stats (avg, min, max)\nValidations\n- Range selection cannot exceed the user's plan entitlement\nError Cases\n- No data in range → empty state with CTA to log an entry\n- Chart render failure → fallback to tabular list view\nDependencies\n- BP Tracking module\n- Subscription entitlement service\nAcceptance Criteria\n- Chart reflects all entries in range within 1 second of data change.\n- Accessibility: underlying data table available to screen readers.\nPriority: P0 — Core\nEdge Cases\n- User has only 1–2 entries total.\n- User has entries with identical timestamps.\n- User changes units (mmHg) mid-history — historical values must not be silently converted incorrectly.\nSuccess Criteria\n- Graphs screen is the #2 most-visited screen after Dashboard in analytics.",
+        "keywords": [
+          "BP",
+          "dashboard",
+          "diastolic",
+          "premium",
+          "pulse",
+          "subscription",
+          "systolic"
+        ],
+        "word_count": 249,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-028",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "7. Functional Requirements > 7.3 Doctor Report Generation (PDF Export)",
+        "heading_level": 2,
+        "content": "Purpose\nProduce a clinically formatted, shareable summary a user can bring to or send ahead of a medical appointment.\nBusiness Rules\n- Report includes: date range, all entries in a table, summary statistics, trend chart image, medication list active in that range, and user-entered notes.\n- Free tier: 1 report/month watermarked 'Generated with [App] Free'; Premium: unlimited, unwatermarked.\nWorkflow\n- 1. User selects date range on Reports screen\n- 2. Taps Generate\n- 3. App renders PDF server-side or on-device\n- 4. Preview shown\n- 5. User shares via system share sheet or, if Marketplace is enabled, attaches to a booking\nInputs\n- Date range\n- Report type (summary/detailed)\n- User profile info to include\nOutputs\n- PDF file\n- Share intent\nValidations\n- Date range must contain at least 1 entry\nError Cases\n- Generation timeout → retry with exponential backoff, then manual retry button\n- Empty range selected → block with message\nDependencies\n- Reports module\n- Export module\n- Subscription entitlement\nAcceptance Criteria\n- A report for a 90-day range with 90 entries generates in under 5 seconds.\nPriority: P1 — High\nEdge Cases\n- Range spans a units change (mmHg mid-period).\n- User has zero medications but requests medication section — section omitted, not shown empty.\nSuccess Criteria\n- ≥15% of Premium conversions are attributed to hitting the free export limit (paywall-trigger tracking).",
+        "keywords": [
+          "PDF",
+          "booking",
+          "marketplace",
+          "premium",
+          "report",
+          "subscription"
+        ],
+        "word_count": 227,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-029",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "7. Functional Requirements > 7.4 Remaining Features — Requirements Traceability Matrix",
+        "heading_level": 2,
+        "content": "[TABLE]\nFeature | Priority | Key Business Rule | Primary Acceptance Criterion\nReminders (BP/medication/water/exercise) | P0 | User-configurable time & repeat; local notifications work fully offline. | Notification fires within ±1 min of scheduled time on device.\nOnboarding & profile setup | P0 | Cannot be skipped past permissions screen without explicit 'Skip'. | New user reaches Dashboard in ≤5 taps.\nCloud backup & multi-device sync | P1 | Last-write-wins with conflict surfaced to user for manual entries edited on two devices. | Data restored correctly on new-device login within 60s.\nCSV/Excel export | P1 | Includes all raw fields, not just summary. | Exported file opens correctly in Excel/Sheets with correct column types.\nWeight/BMI tracking | P1 | BMI computed from latest height + weight entry. | BMI recalculates instantly on new weight entry.\nMedication tracking & adherence | P1 | Adherence % = doses logged taken / doses scheduled in period. | Adherence chart matches manual calculation in QA test data.\nHealth Articles / Knowledge Hub | P2 | Content is CMS-managed, versioned, and medically reviewed before publish. | Article list loads from CDN cache when offline (last-synced content).\nIn-app AI Insights | P1 | AI-generated text must be traceable to underlying data and never state a diagnosis. | Insight text always includes a data-based rationale, not generic advice.\nSubscription / Paywall | P0 | Entitlements re-validated against store receipt on every app foreground. | Downgrade at period end correctly restricts premium features same day.\nWidgets (home/lock screen) | P2 | Widget refresh interval respects OS battery constraints (no more than every 30 min on Android). | Widget shows latest reading within one refresh cycle of a new entry.\nFamily/Caregiver linking | P2 | Requires explicit consent grant from the monitored patient, revocable at any time. | Revoking access immediately removes caregiver's read access.\nEmergency/High-reading alert | P0 | Crisis-range reading (≥180/120) triggers an immediate modal recommending medical attention, distinct from routine classification. | Modal appears within 1s of save for qualifying values, on every build.",
+        "keywords": [
+          "BP",
+          "QA",
+          "dashboard",
+          "notification",
+          "onboarding",
+          "premium",
+          "reminder",
+          "subscription"
+        ],
+        "word_count": 338,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-030",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "8. Non-Functional Requirements",
+        "heading_level": 1,
+        "content": "[TABLE]\nCategory | Requirement\nPerformance | Cold start < 2s on a mid-tier device; all core interactions (log entry, view dashboard) respond in < 300ms perceived latency.\nScalability | Backend horizontally scalable to 10M+ registered users; BP entry write path designed for high write volume at predictable daily peak times (morning/evening logging surges).\nAvailability | 99.9% API uptime SLA; app itself remains fully functional offline for logging (see Offline Support).\nOffline Support | All core logging, viewing history, and local reminders work with zero connectivity; changes queue and sync opportunistically.\nSecurity | TLS 1.2+ in transit; AES-256 at rest for health data; secure token storage in Android Keystore / iOS Keychain.\nEncryption | Field-level encryption for PHI fields (BP values, medication, notes) in the database, in addition to disk-level encryption.\nPrivacy / GDPR | Right to access, rectify, export, and delete personal data within the statutory window; explicit consent capture for optional data sharing (e.g., with family members or providers).\nHIPAA Considerations | If operating with U.S. covered entities/marketplace providers, execute Business Associate Agreements; audit logging on all PHI access; minimum-necessary access principle for internal roles.\nAccessibility | WCAG 2.1 AA target for all screens; full screen-reader and dynamic-type support.\nLocalization | String externalization from day one; initial launch locales EN/ES/PT/FR/DE/HI/AR with RTL layout support for Arabic.\nBattery Optimization | Local notification scheduling avoids wakelocks; background sync batched, not per-entry.\nResponsive UI | Layouts adapt to phone and tablet breakpoints; foldable-aware layout for dashboard on large screens.\nCrash Recovery | Unsaved form state persisted to draft storage so an app crash mid-entry does not lose user input.\nBackup | Automatic encrypted cloud backup for authenticated users; local export available for guest users.\nSynchronization | Conflict resolution strategy: field-level last-write-wins with a visible 'edited on another device' indicator.\nData Integrity | All destructive operations (delete entry, delete account) require confirmation and are soft-deleted for a 30-day recovery window before hard delete.\nAnalytics | Event tracking is anonymized/pseudonymized for product analytics; raw health values excluded from analytics event payloads.\nMaintainability | Modular architecture (Section 6) with clear module boundaries and versioned internal APIs to allow independent team ownership.\nExtensibility | Feature-flag system for staged rollouts (e.g., Marketplace module region-by-region).",
+        "keywords": [
+          "API",
+          "BP",
+          "GDPR",
+          "HIPAA",
+          "dashboard",
+          "marketplace",
+          "notification",
+          "provider",
+          "reminder",
+          "security"
+        ],
+        "word_count": 367,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-031",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model",
+        "heading_level": 1,
+        "content": "Relational schema (PostgreSQL-style) sufficient to rebuild the product. All PHI-bearing tables should be field-level encrypted at rest as noted in Section 8.",
+        "keywords": [
+          "data model"
+        ],
+        "word_count": 22,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-032",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.1 Entity-Relationship Overview (textual)",
+        "heading_level": 2,
+        "content": "- users (1) —— (many) bp_entries\n- users (1) —— (many) medications —— (many) medication_logs\n- users (1) —— (many) weight_entries\n- users (1) —— (many) water_entries\n- users (1) —— (many) reminders\n- users (1) —— (many) reports\n- users (1) —— (1) subscriptions\n- users (1) —— (many) family_links (as patient or caregiver)\n- users (1) —— (many) bookings —— (1) providers\n- providers (1) —— (many) provider_availability_slots\n- articles (many) —— (many) article_tags",
+        "keywords": [
+          "BP",
+          "booking",
+          "data model",
+          "provider",
+          "reminder",
+          "report",
+          "subscription"
+        ],
+        "word_count": 76,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-033",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.2 Core Tables > users",
+        "heading_level": 3,
+        "content": "Core account table.\n[TABLE]\nColumn | Type | Constraints | Notes\nid | UUID | PK | —\nemail | VARCHAR(255) | UNIQUE, NULLABLE (guest) | Null for guest accounts\nauth_provider | ENUM | email/google/apple/guest | —\npassword_hash | VARCHAR | NULLABLE | bcrypt/argon2; null for OAuth\nfull_name | VARCHAR(120) | NULLABLE | —\ndate_of_birth | DATE | NULLABLE | —\nsex | ENUM | male/female/other/undisclosed | —\nheight_cm | DECIMAL(5,1) | NULLABLE | —\ntarget_systolic | SMALLINT | NULLABLE | Doctor-set or self-set goal\ntarget_diastolic | SMALLINT | NULLABLE | —\nunits_pref | ENUM | mmHg/kPa | Default mmHg\nrole | ENUM | patient/provider/admin/support/content_manager/analytics_admin | Default patient\ncreated_at | TIMESTAMPTZ | NOT NULL | —\ndeleted_at | TIMESTAMPTZ | NULLABLE | Soft delete\nSample record: {id: 8f2a..., email: 'jane@example.com', sex: 'female', target_systolic: 120, target_diastolic: 80, role: 'patient'}",
+        "keywords": [
+          "data model",
+          "diastolic",
+          "provider",
+          "systolic"
+        ],
+        "word_count": 138,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-034",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.2 Core Tables > bp_entries",
+        "heading_level": 3,
+        "content": "One row per blood-pressure measurement.\n[TABLE]\nColumn | Type | Constraints | Notes\nid | UUID | PK | —\nuser_id | UUID | FK → users.id, INDEX | —\nsystolic | SMALLINT | NOT NULL, CHECK 60–260 | —\ndiastolic | SMALLINT | NOT NULL, CHECK 30–180 | CHECK diastolic < systolic\npulse | SMALLINT | NULLABLE, CHECK 30–220 | —\ncategory | ENUM | normal/elevated/stage1/stage2/crisis | Computed at write time\nmeasured_at | TIMESTAMPTZ | NOT NULL, INDEX | User-editable\narm | ENUM | left/right | NULLABLE\nposition | ENUM | sitting/standing/lying | NULLABLE\nmedication_taken | BOOLEAN | DEFAULT false | —\nmood | ENUM | NULLABLE | e.g. calm/stressed/tired\nnotes | TEXT | NULLABLE, ENCRYPTED | —\ntags | TEXT[] | NULLABLE | —\nsource | ENUM | manual/bluetooth_device/healthkit/googlefit | —\ncreated_at / updated_at | TIMESTAMPTZ | NOT NULL | —\ndeleted_at | TIMESTAMPTZ | NULLABLE | Soft delete, 30-day purge\nSample record: {id: e1a..., user_id: 8f2a..., systolic: 128, diastolic: 82, pulse: 74, category: 'elevated', measured_at: '2026-07-20T07:15:00Z'}",
+        "keywords": [
+          "BP",
+          "data model",
+          "diastolic",
+          "pulse",
+          "systolic"
+        ],
+        "word_count": 169,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-035",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.2 Core Tables > medications / medication_logs",
+        "heading_level": 3,
+        "content": "Prescribed medications and per-dose adherence logging.\n[TABLE]\nColumn | Type | Constraints | Notes\nid | UUID | PK | —\nuser_id | UUID | FK → users.id | —\nname | VARCHAR(150) | NOT NULL | —\ndosage | VARCHAR(60) | NULLABLE | e.g. '10mg'\nschedule_times | TIME[] | NULLABLE | Used to generate reminders\nactive | BOOLEAN | DEFAULT true | —\nlog_id (child table) | UUID | PK | medication_logs row\nlog_taken_at | TIMESTAMPTZ | NOT NULL | In medication_logs\nlog_status | ENUM | taken/skipped/late | In medication_logs",
+        "keywords": [
+          "data model",
+          "reminder"
+        ],
+        "word_count": 91,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-036",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.2 Core Tables > subscriptions",
+        "heading_level": 3,
+        "content": "Entitlement/billing state.\n[TABLE]\nColumn | Type | Constraints | Notes\nid | UUID | PK | —\nuser_id | UUID | FK → users.id, UNIQUE | 1:1\nplan | ENUM | free/monthly/yearly/family/lifetime | —\nstatus | ENUM | active/trialing/past_due/canceled/expired | —\nstore | ENUM | google_play/app_store/stripe | —\ncurrent_period_end | TIMESTAMPTZ | NULLABLE | —\noriginal_transaction_id | VARCHAR | NULLABLE | For receipt re-validation",
+        "keywords": [
+          "data model",
+          "subscription"
+        ],
+        "word_count": 64,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-037",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.2 Core Tables > providers",
+        "heading_level": 3,
+        "content": "Healthcare marketplace professional/clinic profile.\n[TABLE]\nColumn | Type | Constraints | Notes\nid | UUID | PK | —\ndisplay_name | VARCHAR(150) | NOT NULL | —\nspecialty | ENUM/TEXT | cardiologist/gp/nutritionist/… | —\nqualifications | TEXT[] | NULLABLE | —\nyears_experience | SMALLINT | NULLABLE | —\nlanguages | TEXT[] | NULLABLE | —\nclinic_name / address | VARCHAR/TEXT | NULLABLE | —\nlat / lng | DECIMAL | INDEX (geo) | For proximity search\nconsultation_fee_cents | INTEGER | NULLABLE | —\nmodes | TEXT[] | in_person/video/audio/chat/home_visit | —\nverified | BOOLEAN | DEFAULT false | Manual/automated verification\nrating_avg / rating_count | DECIMAL / INTEGER | DENORMALIZED | Recomputed on new review\nsource | ENUM | self_registered/aggregated_public_listing | Provenance tracking",
+        "keywords": [
+          "data model",
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 121,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-038",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.2 Core Tables > bookings",
+        "heading_level": 3,
+        "content": "Marketplace appointment records.\n[TABLE]\nColumn | Type | Constraints | Notes\nid | UUID | PK | —\npatient_id | UUID | FK → users.id | —\nprovider_id | UUID | FK → providers.id | —\nslot_start / slot_end | TIMESTAMPTZ | NOT NULL | —\nmode | ENUM | in_person/video/audio/chat | —\nstatus | ENUM | requested/confirmed/completed/canceled/no_show | —\nfee_cents | INTEGER | NOT NULL | —\ncommission_cents | INTEGER | NOT NULL | Platform take",
+        "keywords": [
+          "booking",
+          "data model",
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 77,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-039",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "9. Data Model > 9.3 Data Lifecycle & Retention Policy",
+        "heading_level": 2,
+        "content": "- Active health data retained for the life of the account plus 30 days post-deletion (soft-delete recovery window), then hard-deleted.\n- Analytics events pseudonymized and retained up to 24 months for product trend analysis, then aggregated/anonymized.\n- Marketplace booking/financial records retained per applicable tax/financial regulation (typically 6–7 years) independent of account deletion, with PHI minimized in that retained record.\n- Users may request full data export (GDPR Art. 20) or full erasure (GDPR Art. 17) at any time from Settings → Privacy.",
+        "keywords": [
+          "GDPR",
+          "booking",
+          "data model",
+          "marketplace"
+        ],
+        "word_count": 82,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-040",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "10. API Documentation",
+        "heading_level": 1,
+        "content": "REST/JSON API over HTTPS. All authenticated endpoints require `Authorization: Bearer <JWT>`. Standard error envelope: `{ error: { code, message, field? } }`.",
+        "keywords": [
+          "API"
+        ],
+        "word_count": 22,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-041",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "10. API Documentation > 10.1 Authentication APIs",
+        "heading_level": 2,
+        "content": "[TABLE]\nEndpoint | Method | Auth | Purpose\n/v1/auth/signup | POST | None | Email/password registration\n/v1/auth/login | POST | None | Email/password login → JWT + refresh token\n/v1/auth/oauth/{provider} | POST | None | Google/Apple OAuth token exchange\n/v1/auth/guest | POST | None | Create anonymous local-first session\n/v1/auth/refresh | POST | Refresh token | Rotate access token\n/v1/auth/logout | POST | Bearer | Invalidate refresh token",
+        "keywords": [
+          "API",
+          "provider"
+        ],
+        "word_count": 68,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-042",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "10. API Documentation > 10.2 BP Entries API",
+        "heading_level": 2,
+        "content": "[TABLE]\nEndpoint | Method | Payload (key fields) | Response / Errors\n/v1/bp-entries | POST | systolic, diastolic, pulse?, measured_at, arm?, position?, notes? | 201 + entry object; 422 on validation (VAL_SYS_DIA_RANGE, VAL_TIMESTAMP_FUTURE)\n/v1/bp-entries | GET | query: from, to, page, limit, tags? | 200 + paginated list\n/v1/bp-entries/{id} | GET | — | 200 + entry; 404 NOT_FOUND\n/v1/bp-entries/{id} | PATCH | any editable field | 200 + updated entry; 409 if soft-deleted\n/v1/bp-entries/{id} | DELETE | — | 204; soft delete\n/v1/bp-entries/stats | GET | query: from, to | 200 + {avg_systolic, avg_diastolic, min, max, time_in_range_pct}",
+        "keywords": [
+          "API",
+          "BP",
+          "diastolic",
+          "pulse",
+          "systolic"
+        ],
+        "word_count": 98,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-043",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "10. API Documentation > 10.3 Other Domain APIs (summary)",
+        "heading_level": 2,
+        "content": "[TABLE]\nGroup | Representative endpoints\nUser / Profile | GET/PATCH /v1/me · DELETE /v1/me (account deletion, 202 async)\nMedications | GET/POST /v1/medications · POST /v1/medications/{id}/logs\nWeight & Water | GET/POST /v1/weight-entries · GET/POST /v1/water-entries\nReminders | GET/POST/PATCH/DELETE /v1/reminders\nReports | POST /v1/reports/generate (async job) · GET /v1/reports/{id} · GET /v1/reports/{id}/download\nExport | POST /v1/export (format: csv|xlsx|pdf) → signed download URL, expires 1h\nInsights / AI | GET /v1/insights/latest · POST /v1/ai-coach/messages (streamed response)\nNotifications | GET /v1/notifications · POST /v1/device-tokens (push registration)\nSubscription | GET /v1/subscription · POST /v1/subscription/validate-receipt · POST /v1/subscription/cancel\nKnowledge / Articles | GET /v1/articles · GET /v1/articles/{id} (CMS-backed, cached at CDN edge)\nMarketplace — Providers | GET /v1/providers/search?lat&lng&specialty&filters · GET /v1/providers/{id}\nMarketplace — Bookings | GET /v1/providers/{id}/availability · POST /v1/bookings · PATCH /v1/bookings/{id} (reschedule/cancel)\nFamily/Caregiver | POST /v1/family-links/invite · POST /v1/family-links/{id}/accept · DELETE /v1/family-links/{id}\nEvery write endpoint returns standard HTTP status codes (200/201/204 success; 400 malformed request; 401 unauthenticated; 403 unauthorized/entitlement; 404 not found; 409 conflict; 422 validation; 429 rate-limited; 500 server error) with the shared error envelope above.",
+        "keywords": [
+          "API",
+          "PDF",
+          "booking",
+          "marketplace",
+          "notification",
+          "provider",
+          "reminder",
+          "report",
+          "subscription"
+        ],
+        "word_count": 173,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-044",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "11. UI Component Library",
+        "heading_level": 1,
+        "content": "[TABLE]\nComponent | Usage notes\nPrimary / secondary button | Primary filled, secondary outlined; 48dp min height; disabled state visually distinct, not just lower opacity.\nReading card | Large numeric display (systolic/diastolic), category badge, timestamp, context icons.\nLine/bar chart | Custom-drawn or Victory/Recharts-equivalent; target-range shaded band; tap-to-inspect point.\nCalendar grid | Month view, color-coded day dots, multi-entry day shows stacked dots up to 3 + '+N'.\nDate/time picker | Native platform picker wrapped in a consistent sheet.\nDialog (modal) | Reserved for destructive confirmations and critical alerts (e.g., Crisis reading) only — not overused for routine flows.\nBottom sheet | Used for quick actions, filters, and share options — preferred over full-screen modals for secondary choices.\nFAB (floating action button) | Persistent 'Add entry' quick action from Dashboard/History.\nBadge | BP category, streak count, unread notification count.\nSearch bar | Marketplace provider search, Article search, Help/FAQ search.\nFilter chips | Multi-select filters for History and Marketplace (distance, rating, specialty, etc.).\nSort control | Dropdown or bottom sheet — newest/oldest/highest/lowest.\nProgress indicator (linear/circular) | File export, sync, AI response generation.\nSkeleton loader | Preferred over spinners for content-shaped loads.\nSnackbar | Non-blocking confirmation ('Entry saved') with optional Undo action.\nToast | OS-native, used sparingly for system-level events only.\nStreak/progress ring | Circular ring showing weekly logging goal completion.\nEmpty-state illustration + CTA | Consistent pattern across all list/history screens.",
+        "keywords": [
+          "BP",
+          "dashboard",
+          "diastolic",
+          "marketplace",
+          "notification",
+          "provider",
+          "systolic"
+        ],
+        "word_count": 228,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-045",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "12. Health Features — Detailed Specification",
+        "heading_level": 1,
+        "content": "[TABLE]\nFeature | Detail\nSystolic / Diastolic / Pulse | Core vitals; classification per AHA categories: Normal (<120/<80), Elevated (120–129/<80), Stage 1 (130–139/80–89), Stage 2 (≥140/≥90), Crisis (≥180 and/or ≥120, triggers alert).\nMeasurement conditions | Arm (left/right), body position, cuff size reminder tip, rest-before-measuring reminder (auto-shown first time each day).\nMedication | Name, dosage, schedule, adherence %, linkage to BP entries to correlate medication timing with readings.\nSymptoms | Optional multi-select tag list (headache, dizziness, chest pain flagged as urgent-symptom triggering an in-app safety message).\nMood / Stress | Single-select scale logged alongside a reading to help users self-correlate stress and BP over time.\nSleep | Hours slept + quality rating, optional integration with HealthKit/Google Fit sleep data.\nExercise | Manual log or synced from health platforms; used in weekly insight generation.\nDiet / Sodium | Lightweight manual tagging (e.g., 'high-sodium meal') pending the AI Meal Scanner proposed in Section 20.\nSmoking / Alcohol | Optional lifestyle toggles used only for risk-score and insight context, never shown judgmentally.\nWeight / BMI | Weight log, auto BMI calculation, trend chart.\nNotes / Tags | Free text + user-defined tags for flexible categorization and later filtering.\nTrends | Rolling averages, week-over-week delta, time-in-range percentage.\nHealth Insights | Data-grounded natural-language summaries (e.g., 'Your morning readings have averaged 8 points higher than evening readings this month').\nHealth Recommendations | General, non-diagnostic lifestyle suggestions tied to observed patterns, always with a disclaimer to consult a clinician.\nDoctor Reports | See Section 7.3.",
+        "keywords": [
+          "BP",
+          "diastolic",
+          "pulse",
+          "reminder",
+          "report",
+          "risk",
+          "systolic"
+        ],
+        "word_count": 247,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-046",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "13. Reports & Export",
+        "heading_level": 1,
+        "content": "- PDF Export — clinically formatted, includes chart image, table, stats, and medication list (Section 7.3).\n- CSV Export — raw row-level data for power users / spreadsheet analysis.\n- Excel Export — formatted workbook with a summary sheet and a raw-data sheet.\n- Weekly / Monthly / Quarterly / Yearly report presets, plus fully custom range.\n- Doctor Summary — condensed one-page variant optimized for a short appointment.\n- Email sharing — direct send via device mail client or in-app email (Premium).\n- Cloud sharing — export to Google Drive / iCloud / Dropbox via native share sheet.",
+        "keywords": [
+          "PDF",
+          "premium",
+          "report"
+        ],
+        "word_count": 99,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-047",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "14. Notifications",
+        "heading_level": 1,
+        "content": "[TABLE]\nReminder Type | Trigger logic\nMedicine reminder | User-defined schedule per medication; snooze up to 2x.\nBP reminder | User-defined routine times (e.g., morning/evening); adapts if user consistently logs at a different time.\nWater reminder | Interval-based through waking hours, pausable.\nExercise reminder | User-defined days/times.\nSleep reminder | Wind-down notification before target bedtime.\nMotivational reminder | Low-frequency, sent on inactivity risk (see Analytics) rather than a fixed schedule.\nStreak reminder | Sent when a streak is about to break (evening of a day with no entry yet).\nAchievement reminder | Sent immediately on unlocking a badge/milestone.\nAbnormal-reading alert | Immediate, not batched — triggered the moment a Crisis-range entry is saved.",
+        "keywords": [
+          "BP",
+          "notification",
+          "reminder",
+          "risk"
+        ],
+        "word_count": 113,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-048",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "15. Analytics (Product Telemetry)",
+        "heading_level": 1,
+        "content": "- Daily/weekly/monthly active users, retention curves (D1/D7/D30), cohort analysis by acquisition source.\n- Funnels: onboarding completion, first-entry rate, free-to-paid conversion funnel, booking funnel (Marketplace).\n- Event tracking: entry_logged, report_generated, paywall_viewed, purchase_completed, reminder_tapped, ai_coach_message_sent, provider_search, booking_confirmed.\n- Feature usage heatmap across screens to prioritize roadmap investment.\n- Session time and screen-level engagement, segmented by free vs. Premium.\n- Crash analytics (crash-free session rate target ≥ 99.5%) integrated with a crash reporting SDK.\n- Premium conversion attribution by triggering paywall context (export limit, history limit, AI coach limit, etc.).",
+        "keywords": [
+          "AI coach",
+          "booking",
+          "marketplace",
+          "onboarding",
+          "premium",
+          "provider",
+          "reminder",
+          "report",
+          "roadmap"
+        ],
+        "word_count": 87,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-049",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "16. Security",
+        "heading_level": 1,
+        "content": "- Authentication via short-lived JWT access tokens + rotating refresh tokens; refresh tokens revocable server-side.\n- Authorization enforced per-role at the API layer (Section 5 roles), never relying on client-side checks alone.\n- Data encryption: TLS in transit, AES-256 at rest, field-level encryption for PHI columns (Section 9).\n- Secure local storage: platform keystore/keychain for tokens; no PHI cached in plaintext outside the app sandbox.\n- Backup encrypted end-to-end where technically feasible; restore requires re-authentication.\n- Privacy controls: granular consent toggles for health-platform sync, family sharing, and marketing communications.\n- Audit logs for all internal-role access to PHI, retained per HIPAA/GDPR requirements and reviewable by compliance.",
+        "keywords": [
+          "API",
+          "GDPR",
+          "HIPAA",
+          "security"
+        ],
+        "word_count": 106,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-050",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "17. Testing & QA > 17.1 QA Checklist (representative)",
+        "heading_level": 2,
+        "content": "- Boundary tests on systolic/diastolic/pulse ranges (59, 60, 260, 261; diastolic ≥ systolic rejected).\n- Offline logging → reconnect → sync integrity (no duplicate or lost entries).\n- Timezone/DST edge cases for reminders and timestamped entries.\n- Subscription state edge cases: expired mid-session, refunded, restored on new device.\n- Accessibility pass with screen reader on every screen in Section 4.\n- Localization pass for RTL layout (Arabic) and long-string languages (German).\n- Load test: report generation and marketplace search under peak concurrent load.\n- Security test: attempt cross-user data access via manipulated IDs (must 403, not 404-leak existence).\n- Regression suite run on every release covering all P0 features from Section 7.\n- Negative-path tests for every form (invalid input, network failure mid-submit, duplicate submit / double-tap protection).",
+        "keywords": [
+          "QA",
+          "diastolic",
+          "marketplace",
+          "pulse",
+          "reminder",
+          "report",
+          "security",
+          "subscription",
+          "systolic",
+          "testing"
+        ],
+        "word_count": 128,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-051",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "18. Future Roadmap",
+        "heading_level": 1,
+        "content": "[TABLE]\nRelease | Focus\nV1 (parity rebuild) | All Section 4 screens, Section 7 core features, single-platform launch (Android), basic Premium tier.\nV2 | iOS launch, cloud sync, family accounts, wearable read (Google Fit/Apple Health/Samsung Health), widgets.\nV3 | AI Health Coach, Bluetooth BP-device integration, predictive/abnormal-reading detection, gamified engagement layer.\nEnterprise Version | Clinic-facing dashboard, bulk patient management, white-label option, HIPAA BAA-ready deployment.\nDoctor Portal | Full provider-side web app (Section 20.7).\nHospital Portal | Multi-provider institutional accounts, department-level analytics.\nCaregiver Portal | Dedicated caregiver-facing web/mobile experience for monitoring multiple linked patients.\nWearables deep integration | Continuous heart-rate ingestion, sleep-stage correlation with BP trends.\nTelemedicine & Remote Monitoring | Full video-consult infrastructure, remote patient monitoring (RPM) billing-code support for clinical partners.\nEmergency Detection | On-device anomaly detection flags a potential hypertensive emergency and offers one-tap emergency contact/SOS.",
+        "keywords": [
+          "BP",
+          "HIPAA",
+          "dashboard",
+          "premium",
+          "provider",
+          "roadmap"
+        ],
+        "word_count": 137,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-052",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "19. Feature Gap Analysis & Proposed Differentiators",
+        "heading_level": 1,
+        "content": "Limitations typical of apps in this category, and the corresponding proposed improvement:\n[TABLE]\nTypical Limitation | Proposed Improvement | Expected Impact\nPassive logging tool only, no interpretation | AI Health Coach grounded in the user's own data (Section 20.5) | Session duration, D30 retention\nNo path from data to care | Integrated Healthcare Marketplace with booking (Section 20) | Premium conversion, virality (referrals to book together)\nGeneric, non-personalized reminders | Predictive Reminder Engine using logging-time patterns and churn-risk scoring | Retention, reduced notification fatigue/opt-out\nStatic, one-size-fits-all tips content | Personalized health plans + weekly AI check-in | Engagement, satisfaction\nNo abnormal-reading intelligence beyond a color badge | Predictive risk trend + abnormal-reading detection with escalation guidance | Trust, clinical credibility, safety\nNo gamification | Health Score, streaks, badges, weekly challenges, avatar/plant-growth metaphor for consistency | DAU, streak retention\nNo family/caregiver support | Family accounts + caregiver dashboard with consented alerts | Household virality, LTV per family\nNo hardware integration | Bluetooth BP monitor pairing + Health platform sync | Data quality, reduced manual-entry friction\nNo medication-label automation | Prescription OCR / medication scanner | Reduced setup friction\nNo diet awareness | Meal scanner / salt-intake analyzer | Differentiation, cross-sell to nutrition coaching in marketplace",
+        "keywords": [
+          "BP",
+          "booking",
+          "dashboard",
+          "gamification",
+          "marketplace",
+          "notification",
+          "premium",
+          "reminder",
+          "risk"
+        ],
+        "word_count": 204,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-053",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "19. Feature Gap Analysis & Proposed Differentiators > 19.1 New Feature Catalog (Proposed)",
+        "heading_level": 2,
+        "content": "- AI Health Coach & AI Chat Assistant — conversational, data-grounded, explicitly non-diagnostic.\n- AI Blood Pressure Analysis — pattern detection across time-of-day, medication timing, and lifestyle tags.\n- Meal Scanner / Food Recognition / Salt Intake Analyzer — photo-based estimate of sodium content with a clear 'estimate, not lab-grade' disclaimer.\n- Medication Scanner / Prescription OCR — auto-populate the medication list from a photographed label or prescription.\n- Doctor Appointment Scheduler — see Section 20.\n- Family Accounts & Caregiver Dashboard — see Section 20.8/21.9 and 7.4.\n- Emergency SOS — one-tap alert to emergency contacts with live location, surfaced automatically on a Crisis-range reading.\n- Abnormal Reading Detection & Predictive Health Risk — statistical + ML trend flags, always paired with a 'talk to a professional' CTA.\n- Weekly Challenges / Habit Builder / Health Score / Heart Age Calculator / Risk Assessment — engagement and education layer, framed as wellness gamification, never as medical scoring.\n- Personalized Health Plans — auto-generated weekly focus areas (e.g., 'reduce evening sodium') based on logged patterns.\n- Achievements / XP / Levels / Badges / Daily Missions / optional Wellness Leaderboards (opt-in, never default-public for a health app).\n- Voice Input / Voice Assistant — hands-free logging for accessibility and speed.\n- Smartwatch Support / Bluetooth BP Machine Integration / Google Fit / Apple Health / Samsung Health.\n- Home Screen & Lock Screen Widgets, Dark Mode, Dynamic Themes.\n- AI Report Generator / Health PDF Generator (extends Section 7.3 with narrative summaries).\n- Community Forum, Educational Videos, Daily Health Tips, Quizzes.\n- AI Notification Engine / Predictive Reminder Engine / Smart Insights / Health Forecast.",
+        "keywords": [
+          "BP",
+          "PDF",
+          "blood pressure",
+          "dashboard",
+          "gamification",
+          "notification",
+          "reminder",
+          "report",
+          "risk"
+        ],
+        "word_count": 275,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-054",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace",
+        "heading_level": 1,
+        "content": "A significant expansion beyond the source app: an in-app marketplace that lets users discover, evaluate, and book real healthcare professionals and wellness services, plus an AI health coach layered on top of the user's own tracked data. This is the strongest proposed differentiator in this BRD and the primary lever for the revenue streams in Section 21.",
+        "keywords": [
+          "marketplace"
+        ],
+        "word_count": 57,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-055",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.1 Provider Discovery",
+        "heading_level": 2,
+        "content": "When location permission is granted, the app queries the Marketplace API for nearby providers ranked by relevance (distance, rating, specialty match, availability). Provider records are populated from two sources: (a) providers who self-register and verify through the Doctor Dashboard (Section 20.7), and (b) supplementary public business listings ingested through properly licensed data providers or official mapping/places APIs under their terms of service — not through unauthorized scraping. Every aggregated (non-self-registered) listing is clearly labeled as 'unverified / sourced from public listings' until the professional claims and verifies the profile, and users are shown a distinct visual treatment for verified vs. unverified profiles so trust signals are honest rather than implied.\nCategories surfaced:\n- Cardiologists, General Physicians, Internal Medicine Specialists, Blood Pressure / Hypertension Specialists & Clinics\n- Nutritionists, Dietitians\n- Fitness Coaches, Yoga Trainers, Personal Trainers, Lifestyle & Wellness Coaches\n- Physiotherapists\n- Mental Health Counselors, Stress Management Experts\n- Hospitals, Clinics, Diagnostic Labs, Pharmacies, Emergency Care Centers",
+        "keywords": [
+          "API",
+          "blood pressure",
+          "dashboard",
+          "hypertension",
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 158,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-056",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.2 Healthcare Professional Profile — Data Fields",
+        "heading_level": 2,
+        "content": "[TABLE]\nField group | Fields\nIdentity | Full name, specialty, qualifications, certifications, years of experience, languages spoken, photos/videos, about section, awards\nLocation | Clinic/hospital name, address, distance from user, map pin\nContact | Phone, website, email, social links (only where the professional has opted to share them)\nServices & pricing | Available services, consultation fees, insurance accepted\nAvailability | Business hours, bookable slots, online/in-person/home-visit availability\nTrust signals | Verified badge, rating, review count, total patients served, average response time\nContent | Health tips / articles published by the provider (feeds Section 12 Knowledge Hub)",
+        "keywords": [
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 94,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-057",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.3 Smart Search",
+        "heading_level": 2,
+        "content": "Natural-language query box (e.g., \"best blood pressure doctor near me\", \"female cardiologist\", \"home visit doctor\", \"24-hour clinic\") parsed into structured filters:\n- Distance\n- Rating\n- Price\n- Availability\n- Gender\n- Language\n- Specialty\n- Consultation mode (in-person/video/audio/chat/home visit)\n- Insurance accepted",
+        "keywords": [
+          "blood pressure",
+          "marketplace"
+        ],
+        "word_count": 43,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-058",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.4 Interactive Map",
+        "heading_level": 2,
+        "content": "- Map view (Google Maps or equivalent) with provider pins, live directions, ETA, distance, traffic-aware routing, nearby parking, and one-click navigation handoff to the device's default maps app.",
+        "keywords": [
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 28,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-059",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.5 Appointment Booking",
+        "heading_level": 2,
+        "content": "- Book / reschedule / cancel; reminders (Section 14); waiting-list join when a preferred slot is full; add-to-calendar (device calendar integration).\n- Consultation modes: in-person, video, audio, chat — video/audio use an embedded WebRTC-based session; chat is persistent and tied to the booking record.",
+        "keywords": [
+          "booking",
+          "marketplace",
+          "reminder"
+        ],
+        "word_count": 44,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-060",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.6 Live AI Health Coach",
+        "heading_level": 2,
+        "content": "An AI assistant, scoped strictly to the user's own logged data plus general educational content, that can:\n- Analyze BP trends and explain what a report shows in plain language.\n- Recommend general lifestyle, diet, and exercise adjustments consistent with public health guidance.\n- Explain medications educationally (what a drug class does) without prescribing, adjusting dosage, or replacing a clinician.\n- Generate a personalized daily health-plan checklist and send motivational check-ins.\n- Surface a predicted risk trend based on the user's own historical trajectory, always with a confidence caveat.\nThe AI coach must display a persistent, unambiguous disclaimer that it is not a substitute for a licensed medical professional, and must escalate to a 'please seek care' message for any input suggesting an acute symptom (chest pain, severe headache with a very high reading, etc.) rather than attempting to advise on it.",
+        "keywords": [
+          "AI coach",
+          "BP",
+          "marketplace",
+          "report",
+          "risk"
+        ],
+        "word_count": 142,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-061",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.7 Live Human Coaching",
+        "heading_level": 2,
+        "content": "- Connect with certified health coaches, nutritionists, fitness trainers, physicians, cardiologists, and wellness experts.\n- Support instant chat, voice calls, video calls, and scheduled sessions, all logged to the patient's coaching history.",
+        "keywords": [
+          "marketplace"
+        ],
+        "word_count": 32,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-062",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.8 Doctor / Provider Dashboard (separate portal)",
+        "heading_level": 2,
+        "content": "- Manage profile & availability\n- Accept/decline appointment requests\n- View incoming patient requests\n- Conduct video consultations\n- Upload educational articles/videos to the Knowledge Hub\n- Respond to patient messages\n- Generate invoices\n- Manage their own subscription tier on the platform\n- View their own performance analytics (bookings, ratings, response time)",
+        "keywords": [
+          "booking",
+          "dashboard",
+          "marketplace",
+          "provider",
+          "subscription"
+        ],
+        "word_count": 53,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-063",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.9 Patient Dashboard (marketplace-side)",
+        "heading_level": 2,
+        "content": "- Upcoming and past appointments\n- Downloadable prescriptions and invoices\n- Coaching-progress and treatment-plan tracking\n- Medication-adherence tracking (shared with Section 7.4)\n- Chat and video-consultation history\n- Saved/favorite doctors and clinics",
+        "keywords": [
+          "dashboard",
+          "marketplace"
+        ],
+        "word_count": 32,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-064",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.10 Emergency Assistance",
+        "heading_level": 2,
+        "content": "- Nearby hospitals, emergency clinics, and emergency pharmacies surfaced automatically on a Crisis-range reading or on manual SOS trigger.\n- Ambulance contact shortcut, emergency family-contact list, one-tap emergency call, and optional live location sharing with chosen contacts for the duration of the emergency.",
+        "keywords": [
+          "marketplace"
+        ],
+        "word_count": 43,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-065",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.11 Community",
+        "heading_level": 2,
+        "content": "- BP support groups, Q&A, wellness challenges, success-story sharing, following doctors/coaches for their published tips, and webinars/live sessions hosted by verified providers.\n- Community content is moderated; health claims made by non-verified users are not surfaced as medical advice, and the space is clearly separated from the clinical marketplace flows.",
+        "keywords": [
+          "BP",
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 50,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-066",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "20. Live Health Coaching & Healthcare Marketplace > 20.12 Marketplace Data Model Additions & APIs",
+        "heading_level": 2,
+        "content": "See Section 9.2 (providers, bookings tables) and Section 10.3 (Marketplace endpoints) for the underlying schema and API surface.",
+        "keywords": [
+          "API",
+          "booking",
+          "data model",
+          "marketplace",
+          "provider"
+        ],
+        "word_count": 18,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-067",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "21. Monetization Plan > 21.1 Subscription Plans",
+        "heading_level": 2,
+        "content": "[TABLE]\nPlan | Indicative price point | Includes\nMonthly | $6.99/mo | Unlimited history, unlimited export, ad-free, AI coach standard tier\nYearly | $39.99/yr (~52% vs monthly) | All Monthly benefits + priority AI coach + early feature access\nFamily | $59.99/yr for up to 5 members | All Yearly benefits per member + caregiver dashboard\nLifetime | $129.99 one-time | All current + future core-app features (marketplace bookings billed separately per use)",
+        "keywords": [
+          "AI coach",
+          "booking",
+          "dashboard",
+          "marketplace",
+          "monetization",
+          "subscription"
+        ],
+        "word_count": 73,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-068",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "21. Monetization Plan > 21.2 Additional Revenue",
+        "heading_level": 2,
+        "content": "- Non-intrusive ads on the free tier only, excluded from clinically sensitive screens (never on the Add Entry or Crisis-alert screens).\n- Affiliate revenue from BP-monitor hardware and pharmacy partners.\n- Marketplace commission on bookings and coaching sessions (Section 20).\n- Premium doctor-report add-ons (e.g., narrative AI-generated summary) as a one-time in-app purchase for free-tier users.\n- B2B/enterprise licensing for clinic-facing dashboards.",
+        "keywords": [
+          "BP",
+          "booking",
+          "dashboard",
+          "marketplace",
+          "monetization",
+          "premium",
+          "report"
+        ],
+        "word_count": 62,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-069",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "22. Engagement & Gamification",
+        "heading_level": 1,
+        "content": "- Daily rewards for logging (non-monetary — streak/XP based).\n- Health streaks with a limited streak-repair grace token to avoid punishing a single missed day.\n- Progress rings for weekly logging and hydration/exercise goals.\n- Achievements/badges for milestones (7-day streak, first doctor report shared, first booking made).\n- Weekly and monthly personal goals, tracked against the user's own baseline rather than other users.\n- Personal Health Score combining consistency, time-in-range %, and adherence — framed explicitly as a wellness/engagement metric, not a clinical diagnosis.\n- Optional lightweight growth metaphor (e.g., a plant that thrives with consistent logging) as a low-pressure visual reward system.\n- Health journey timeline — a scrollable narrative view of milestones, report shares, and bookings over the account's lifetime.\n- Daily AI check-in and mini wellness tasks (2-minute breathing exercise, hydration nudge) to increase session frequency without demanding long sessions.",
+        "keywords": [
+          "booking",
+          "gamification",
+          "report"
+        ],
+        "word_count": 143,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-070",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "23. Technical Architecture & Stack Recommendation",
+        "heading_level": 1,
+        "content": "[TABLE]\nLayer | Recommendation | Rationale\nMobile client | Flutter (single codebase for Android + iOS) or React Native if the team's existing expertise favors JS/TS | Category apps benefit from fast iteration and shared codebase across platforms; native (Kotlin/Swift) only if deep platform-specific integration (e.g., complex widget/Health Connect work) becomes a bottleneck\nBackend API | Node.js with NestJS (or a Go service for the highest-throughput write paths) exposing the REST API in Section 10 | Strong typing, modular DI architecture matches the module boundaries in Section 6\nPrimary database | PostgreSQL (with row/field-level encryption for PHI columns) | Relational integrity for health records; strong ecosystem for compliance tooling\nCaching / queues | Redis for session cache, rate limiting, and background job queue (report generation, notification dispatch) | —\nObject storage | S3-compatible storage (AWS S3 / GCS) for PDFs, provider photos, article media | —\nAuth | Managed identity provider (e.g., Firebase Auth or Auth0) or self-hosted OAuth2/OIDC service | Reduces custom security surface area\nPush notifications | FCM (Android) / APNs (iOS) behind a unified notification service | —\nAI services | LLM API for the AI Health Coach with strict function-calling access limited to the user's own data plus a curated knowledge base (RAG over vetted medical content) | Keeps responses grounded and auditable\nInfra / DevOps | Docker containers, Kubernetes for backend orchestration, CI/CD via GitHub Actions/GitLab CI, infrastructure as code (Terraform) | —\nMonitoring | Centralized logging + metrics (e.g., Prometheus/Grafana), crash reporting SDK for mobile, uptime/SLA monitoring for the API | —\nCloud provider | AWS, Azure, or GCP — any is viable; choice driven by team familiarity and any regional data-residency requirements for health data | —",
+        "keywords": [
+          "API",
+          "PDF",
+          "notification",
+          "provider",
+          "report",
+          "security"
+        ],
+        "word_count": 284,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-071",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "24. Risk Analysis",
+        "heading_level": 1,
+        "content": "[TABLE]\nRisk | Likelihood | Mitigation\nUsers misinterpret AI/app guidance as medical diagnosis | Medium | Persistent disclaimers, escalation flows for acute-symptom input, no diagnostic language anywhere in UI copy\nData breach of PHI | Low–Medium (high impact) | Field-level encryption, strict RBAC, regular penetration testing, incident-response plan\nRegulatory (HIPAA/GDPR/regional health-data law) non-compliance | Medium | Legal review before marketplace launch in each region; BAAs with provider partners; DPIA for the marketplace/location features\nProvider-listing data provenance / licensing issues | Medium | Only ingest public-listing data through licensed APIs/partnerships with clear terms of use; label unverified listings; provide a claim/removal process for professionals\nLow supply-side liquidity in Marketplace at launch | Medium | Seed initial markets through direct clinic outreach before consumer marketing\nSubscription fatigue / low conversion | Medium | Value-anchored paywall triggers tied to demonstrated need (export limit, history limit) rather than arbitrary gates\nPlatform policy risk (health apps face extra app-store scrutiny) | Medium | Early legal/compliance review of store health-app policies, especially around AI health claims and marketplace payments",
+        "keywords": [
+          "API",
+          "GDPR",
+          "HIPAA",
+          "marketplace",
+          "provider",
+          "risk",
+          "subscription",
+          "testing"
+        ],
+        "word_count": 173,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-072",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "25. Brand Identity Proposal",
+        "heading_level": 1,
+        "content": "Twenty candidate names for the relaunched product, each with rationale, tagline, audience fit, personality, logo concept, palette, and icon concept.\n[TABLE]\n# | Name | Meaning / Rationale | Tagline | Audience fit | Personality | Logo concept | Palette | Icon concept\n1 | PulseWell | Blends 'pulse' (vitals) with 'wellness'; signals both measurement and holistic health. | Know your pulse. Own your wellness. | Health-conscious adults 30–60 | Calm, trustworthy, modern | A minimal heartbeat line curving into a checkmark | Deep teal + soft coral accent | Rounded square with a single pulse-line glyph\n2 | Vitalis | Latin root for 'vital'; feels premium and clinical without being cold. | Your vitals, understood. | Health-conscious adults 35–65, clinic partners | Premium, clinical, confident | A 'V' formed by two converging heartbeat lines | Navy + white + a single teal accent | Monogram V in a rounded medical-cross frame\n3 | Hearth & Heart (Hearthbeat) | Wordplay on 'hearth' (home/care) and 'heartbeat'. | Care that beats with you. | Family caregivers, older adults | Warm, nurturing, approachable | A house-shaped outline forming a heartbeat pulse | Warm terracotta + cream | House-shaped icon with a pulse notch\n4 | Presso | Playful nod to blood 'pressure'; short, brandable, app-store friendly. | Pressure, simplified. | Younger, wellness-first users 25–45 | Friendly, energetic, modern | A pressure-gauge dial simplified into a smile-curve | Coral + navy | Circular gauge mark\n5 | Sysdia | Coined from Systolic/Diastolic; distinctive and ownable. | Two numbers. One clear picture. | Data-driven, engaged patients | Precise, clinical, modern | Two overlapping circles representing the two numbers | Cobalt blue + white | Dual-ring mark\n6 | Cordis | Latin for 'heart'; short, global, easy to trademark-check. | Listen to your heart. | Global, premium-positioned | Elegant, trustworthy, premium | A minimalist heart outline with a single pulse line through it | Deep burgundy + gold accent | Heart-outline with pulse notch\n7 | Beatwise | Combines 'heartbeat' with 'wise' (informed decisions). | Every beat, understood. | Health-conscious adults 30–55 | Smart, approachable, encouraging | A heartbeat line forming a lightbulb | Amber + slate blue | Heartbeat-to-bulb icon\n8 | Levelo | Suggests bringing numbers 'to level'; broad wellness-brand feel. | Bring your numbers to level. | Broad wellness audience | Optimistic, energetic, simple | A balance/level icon with a heartbeat notch | Bright teal + white | Level-bubble icon\n9 | Tensio | From 'hypertension'; clinical but brandable, resonates in Romance-language markets too. | Understand your tension. Ease it. | Global, clinically-engaged users | Calm, authoritative, clean | A wave settling into a flat line | Slate blue + soft green | Wave-to-line mark\n10 | Wellbeat | Simple compound of 'wellness' + 'heartbeat'; easy to say and remember. | Your wellness, one beat at a time. | Broad mainstream audience | Friendly, everyday, warm | A heartbeat line inside a rounded heart | Coral + cream | Heart with pulse line\n11 | Corazon Health | Spanish for 'heart'; strong resonance in large Hispanic markets, distinctive globally. | Corazón — health from the heart. | US Hispanic market + global | Warm, vibrant, trustworthy | Stylized heart with a sun-like glow | Warm red + gold | Glowing heart mark\n12 | Steadi | Suggests steady readings and a steady habit; playful spelling is app-store distinctive. | Steady numbers, steady you. | Habit-focused younger users | Playful, encouraging, light | A steady horizontal line with a gentle upward tick | Mint green + charcoal | Steady-line icon\n13 | Arteris | Root of 'artery'; clinical-sounding, premium, globally pronounceable. | Care for what carries you. | Premium clinical positioning | Sophisticated, clinical, calm | A single curved artery line forming an 'A' | Deep teal + silver | Curved-line A monogram\n14 | MyPressure+ | Direct, descriptive, easy first-time discovery via search; '+' signals the expanded marketplace. | More than tracking. Total care. | Direct-search users, less brand-led | Practical, clear, functional | A simple gauge with a plus sign | Blue + white | Gauge-plus icon\n15 | Calmetry | Blend of 'calm' + '-metry' (measurement); distinctive coined word. | Measure calm. Live well. | Stress-aware wellness users | Soothing, modern, minimal | A concentric-ripple icon suggesting calm measurement | Soft lavender + white | Ripple-circle icon\n16 | Bloomtrack | 'Bloom' evokes growth/thriving; broad wellness-brand appeal beyond just BP. | Track today. Bloom tomorrow. | Broad wellness/lifestyle audience | Optimistic, growth-oriented | A single leaf growing from a heartbeat line | Sage green + coral | Leaf-and-pulse icon\n17 | Ondine Health | 'Onde' (wave) root; evokes rhythm and flow, globally pronounceable. | Find your rhythm. | Premium, design-forward users | Elegant, calm, premium | A single smooth wave line | Ocean blue + white | Wave mark\n18 | Numera | From 'number'; suggests clarity and control over one's numbers. | Your numbers. Your control. | Data-driven, analytical users | Precise, empowering, clean | Minimal numeral '1' stylized as a heartbeat | Charcoal + electric blue | Numeral-pulse mark\n19 | Kinfolk Care | Emphasizes the family/caregiver dimension central to Section 20.9. | Care that stays close to home. | Families and caregivers | Warm, communal, trustworthy | Overlapping circles representing family members around a heart | Warm clay + cream | Family-circle-heart mark\n20 | Pressara | Coined, globally pronounceable, evokes 'pressure' with a premium, almost pharma-adjacent sound. | Pressure, mastered. | Premium global positioning | Confident, clinical, aspirational | An upward arc settling into a flat steady line | Deep indigo + silver | Arc-to-line mark",
+        "keywords": [
+          "BP",
+          "PulseWell",
+          "brand",
+          "diastolic",
+          "hypertension",
+          "marketplace",
+          "premium",
+          "pulse",
+          "systolic"
+        ],
+        "word_count": 939,
+        "chunk_type": "table_included"
+      },
+      {
+        "id": "brd-073",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "25. Brand Identity Proposal > 25.1 Recommended Name",
+        "heading_level": 2,
+        "content": "PulseWell\nPulseWell is the recommended primary brand. Justification: (1) Branding — 'Pulse' is instantly and universally understood as health-vitals-related without being clinically cold, and 'Well' extends the brand naturally into the broader wellness/marketplace positioning beyond just blood pressure, future-proofing the name for the Section 20 expansion into nutrition, fitness, and mental-health coaching. (2) Memorability — two common English words combined into one, which is easy to spell, pronounce, and recall across markets, and performs well for both branded search and organic word-of-mouth. (3) Trust — avoids overly clinical or pharma-sounding coinages (which can feel cold to a mainstream consumer audience) while still sounding credible enough for a healthcare-adjacent product; the checkmark-in-pulse-line logo concept reinforces both 'measurement' and 'you're doing fine.' (4) Long-term scalability — the name does not lock the brand into blood pressure specifically, so it scales cleanly as the product adds weight, medication, hydration, and marketplace features without requiring a rebrand. (5) Trademark headroom — as a compound of two common words it is a coined-enough combination to have reasonable trademark distinctiveness in Class 9/42/44 (software/health services) categories, though formal trademark clearance search in each target jurisdiction is required before final adoption.",
+        "keywords": [
+          "PulseWell",
+          "blood pressure",
+          "brand",
+          "marketplace",
+          "pulse"
+        ],
+        "word_count": 194,
+        "chunk_type": "text"
+      },
+      {
+        "id": "brd-074",
+        "doc_title": "Enterprise Business Requirements Document — Blood Pressure Tracker (PulseWell)",
+        "source_file": "Enterprise_BRD_BloodPressureTracker.docx",
+        "section_path": "26. Final Product Blueprint Summary",
+        "heading_level": 1,
+        "content": "This BRD specifies a rebuildable product across 60 screens, 20 modules, a full relational data model, a REST API surface, and detailed functional/non-functional requirements (Sections 2–17), plus an original expansion strategy — the Healthcare Marketplace and AI/Live Coaching layer (Sections 19–21) — designed to differentiate the rebuilt product well beyond parity with the source app. Recommended next steps: (1) validate this BRD with clinical/legal advisors on the marketplace and AI-coach disclaimers before build; (2) run a formal trademark clearance on the top 3 brand candidates in Section 25; (3) sequence delivery per the roadmap in Section 18, shipping the V1 parity rebuild before layering in the marketplace to validate core retention first.",
+        "keywords": [
+          "API",
+          "brand",
+          "data model",
+          "marketplace",
+          "roadmap"
+        ],
+        "word_count": 112,
+        "chunk_type": "text"
+      }
+    ]
+  }
+}

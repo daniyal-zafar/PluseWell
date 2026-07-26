@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: coach
+    description: PulseWell AI Health Coach and grounded educational content
 paths:
   /healthz:
     get:
@@ -24,6 +26,40 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /coach/content:
+    get:
+      operationId: getCoachContent
+      tags: [coach]
+      summary: Get coach categories, FAQs, hashtags, and safety copy
+      responses:
+        "200":
+          description: Coach content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CoachContent"
+  /coach/chat:
+    post:
+      operationId: sendCoachMessage
+      tags: [coach]
+      summary: Send a message to the grounded PulseWell Health Coach
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CoachMessageRequest"
+      responses:
+        "200":
+          description: Coach reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CoachMessageResponse"
+        "400":
+          description: Invalid request
+        "502":
+          description: Upstream coach unavailable
 components:
   schemas:
     HealthStatus:
@@ -33,4 +69,66 @@ components:
           type: string
       required:
         - status
+    CoachCategory:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        description: { type: string }
+        icon: { type: string }
+        keywords:
+          type: array
+          items: { type: string }
+      required: [id, title, description, icon, keywords]
+    CoachFaq:
+      type: object
+      properties:
+        id: { type: string }
+        categoryId: { type: string }
+        question: { type: string }
+        answer: { type: string }
+      required: [id, categoryId, question, answer]
+    CoachContent:
+      type: object
+      properties:
+        categories:
+          type: array
+          items: { $ref: "#/components/schemas/CoachCategory" }
+        faqs:
+          type: array
+          items: { $ref: "#/components/schemas/CoachFaq" }
+        hashtags:
+          type: array
+          items: { type: string }
+        disclaimer: { type: string }
+      required: [categories, faqs, hashtags, disclaimer]
+    CoachLocalContext:
+      type: object
+      properties:
+        readings:
+          type: array
+          items: {}
+        medications:
+          type: array
+          items: {}
+    CoachMessageRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        localContext:
+          $ref: "#/components/schemas/CoachLocalContext"
+      required: [message]
+    CoachMessageResponse:
+      type: object
+      properties:
+        reply: { type: string }
+        sources:
+          type: array
+          items: { type: string }
+        disclaimer: { type: string }
+        escalated: { type: boolean }
+      required: [reply, sources, disclaimer, escalated]
 

@@ -15,11 +15,22 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { PulseWellProvider, usePulseWell } from '@/context/PulseWellContext';
 import { router, usePathname } from 'expo-router';
+import { setBaseUrl } from '@workspace/api-client-react';
+
+// Wire Expo native client to the shared API server.
+// EXPO_PUBLIC_DOMAIN is injected by the dev-server start script.
+if (process.env.EXPO_PUBLIC_DOMAIN) {
+  setBaseUrl(`https://${process.env.EXPO_PUBLIC_DOMAIN}`);
+}
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { retry: 1, staleTime: 60_000 },
+  },
+});
 
 function RootLayoutNav() {
   const { preferences, isReady } = usePulseWell();
@@ -40,7 +51,7 @@ function RootLayoutNav() {
       <Stack.Screen name="add-entry" options={{ presentation: 'modal', headerShown: false }} />
       <Stack.Screen name="notifications" options={{ presentation: 'card', headerShown: false }} />
       <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-      <Stack.Screen name="coach" options={{ presentation: 'card', headerShown: false }} />
+      <Stack.Screen name="coach" options={{ presentation: 'fullScreenModal', headerShown: false }} />
       <Stack.Screen name="medications" options={{ presentation: 'card', headerShown: false }} />
     </Stack>
   );

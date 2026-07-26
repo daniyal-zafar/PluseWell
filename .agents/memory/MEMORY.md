@@ -1,1 +1,2 @@
 - [PulseWell product direction](pulsewell-product.md) — preserve original navy/teal healthcare branding, local-first privacy, and safety-first health language.
+- [PulseWell chatbot architecture](pulsewell-chatbot.md) — Groq key server-side only; chatbot FAB uses brand PNG; coach screen structure; KB file path.
